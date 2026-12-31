@@ -18,7 +18,7 @@ GrooveCraft is **early alpha**. Today it can:
 - arrange pattern clips on a playlist, in pattern mode or song mode;
 - mix on Master, 125 inserts and a Current track, with ten effect slots each (low-pass filter,
   ping-pong delay, room reverb, soft limiter, phaser, flanger, noise gate);
-- play eleven built-in instruments;
+- play thirteen built-in instruments and a sampler for your own WAV files;
 - save projects as `.groovecraft.json` files and render the song to a 44.1 kHz WAV file;
 - run 43 commands from the CLI and an MCP server;
 - run natively on macOS, Windows and Linux, and in the browser (WebAssembly).
