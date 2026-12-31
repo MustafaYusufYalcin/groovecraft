@@ -55,11 +55,12 @@ GrooveCraft is **early alpha**. Today it can:
   notes and clips, on a snap grid you choose.
 - **Mix:** Master, 125 inserts and a Current track, ten effect slots per track, faders, pan, mute
   and solo, live meters; built-in low-pass filter, ping-pong delay, room reverb, soft limiter, phaser, flanger and noise gate.
-- **Make sound:** eleven built-in instruments (kick, snare, clap, hats, tom, sub bass, saw lead,
-  pad, pluck, e-keys), all synthesised, plus a sampler that plays a WAV file you load; play the
+- **Make sound:** thirteen built-in instruments (kick, snare, clap, two hats, tom, sub bass, 808 bass, saw lead,
+  pad, pluck, e-keys, FM bell), all synthesised, plus a sampler that plays a WAV file you load; play the
   selected channel from the computer keyboard.
-- **Save and share:** projects as `.groovecraft.json`, the song rendered to a 44.1 kHz WAV file.
-- **Automate:** 43 commands from the CLI and an MCP server.
+- **Save and share:** projects as `.groovecraft.json`, the song rendered to a WAV file
+  (44.1 or 48 kHz, 16 or 24-bit), and MIDI files in and out.
+- **Automate:** automation clips that move volume, pan, tempo and filters while the song plays, and 43 commands from the CLI and an MCP server.
 - **Run anywhere:** native on macOS, Windows and Linux, and in the browser (WebAssembly).
 
 Not yet: audio recording, MIDI input, plugins.

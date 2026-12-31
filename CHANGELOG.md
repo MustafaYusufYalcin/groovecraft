@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 - 2026-12-31
 
 - **BeatCraft is now GrooveCraft.** Another drum machine has carried the name BeatCraft for years, so the app has a new
   one. Nothing about your music changes: projects named `.beatcraft.json`, the `Music/BeatCraft` folder with its

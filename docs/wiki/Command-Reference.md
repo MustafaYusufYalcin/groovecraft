@@ -1343,7 +1343,7 @@ groovecraft-cli --version
 - **`render`** is `song.export_wav` for a project file. It does not create the project and does
   not change it: a missing file is an error.
 - **`mcp`** serves the commands as an MCP server (see [MCP Setup](MCP-Setup)), optionally confined to folders with `--automation-read-root` and `--automation-write-root`.
-- **`--version`** prints `groovecraft-cli 0.2.0` (the crate version).
+- **`--version`** prints `groovecraft-cli 0.3.0` (the crate version).
 
 Files are repaired when they load (see [Project File Format](Project-File-Format)). A file that is
 not a GrooveCraft project gives `not a GrooveCraft project: …` with the reason from the parser.

@@ -1,6 +1,6 @@
 [package]
 name = "groovecraft"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "GrooveCraft - pattern-based beat making: step sequencer, piano roll, playlist and mixer"
 license = "MIT OR Apache-2.0"
