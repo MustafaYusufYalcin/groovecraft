@@ -1,11 +1,11 @@
 # Architecture
 
-BeatCraft is one Rust crate with two programs and no library target.
+GrooveCraft is one Rust crate with two programs and no library target.
 
 | Program | Entry | What it is |
 |---|---|---|
-| `BeatCraft` | `src/main.rs` | The app: an `eframe` / `egui` window on macOS, Windows and Linux, and the same code compiled to WebAssembly for the browser |
-| `beatcraft-cli` | `src/bin/beatcraft-cli.rs` | The command-line program and MCP server. It has no window |
+| `GrooveCraft` | `src/main.rs` | The app: an `eframe` / `egui` window on macOS, Windows and Linux, and the same code compiled to WebAssembly for the browser |
+| `groovecraft-cli` | `src/bin/groovecraft-cli.rs` | The command-line program and MCP server. It has no window |
 
 ## How the binaries share code
 
@@ -21,7 +21,7 @@ files in by path:
 ```
 
 So `model.rs`, `sample.rs`, `synth.rs` and `engine.rs` are compiled once into each binary. `commands.rs` is
-compiled only into `beatcraft-cli`; the app does not use it. Shared modules must therefore compile
+compiled only into `groovecraft-cli`; the app does not use it. Shared modules must therefore compile
 in both, and the unit tests run once, through the CLI binary (see [Testing](Testing)).
 
 ## Modules
@@ -34,7 +34,7 @@ in both, and the unit tests run once, through the CLI binary (see [Testing](Test
 | `src/engine.rs` | `Shared` (state shared with the audio thread), `Engine` (sequencer and mixer), audio output, `render_song` and `export_wav` |
 | `src/commands.rs` | The 43 commands (`COMMANDS`, `run`, `info`) |
 | `src/midi.rs` | Standard MIDI File export and import, on bytes (`export_bytes`, `import_bytes`), built on the `midly` crate. Not built for the browser |
-| `src/bin/beatcraft-cli.rs` | The CLI arguments, loading and saving files, the MCP server |
+| `src/bin/groovecraft-cli.rs` | The CLI arguments, loading and saving files, the MCP server |
 | `src/main.rs` | Start-up arguments, window options, and the WebAssembly entry point |
 | `src/app.rs` | The `App` state, top bar and transport, keyboard, browser panel, save, load and export, tap tempo |
 | `src/rack.rs` | The channel rack and channel settings window |
@@ -47,7 +47,7 @@ in both, and the unit tests run once, through the CLI binary (see [Testing](Test
 | `src/glass.rs` | The glass renderer: two egui paint callbacks per surface, one that copies the pixels under it and blurs them on the GPU and one that draws them back (after the surface's shadow) with the brightness cap, the tint, the rim and the sheen. The frame helpers for glass windows and panels. Falls back to a flat fill if any GL step fails |
 | `src/icon.rs` | The app icon, drawn in code (not built for the browser) |
 | `build.rs` | Embeds the icon in the Windows `.exe`; does nothing elsewhere |
-| `tests/cli.rs` | Integration tests that drive the `beatcraft-cli` binary |
+| `tests/cli.rs` | Integration tests that drive the `groovecraft-cli` binary |
 
 ## How the window and the audio talk
 
@@ -93,7 +93,7 @@ runs, the playhead moves and the meters work, but nothing is heard; the transpor
 
 ### The browser build
 
-`src/main.rs` has a second `main` for `wasm32` that finds the `<canvas id="beatcraft">` from
+`src/main.rs` has a second `main` for `wasm32` that finds the `<canvas id="groovecraft">` from
 `index.html`, starts `eframe::WebRunner` and removes the loading text. Sound goes through `cpal`
 with its `wasm-bindgen` feature; browsers keep it suspended until the user clicks, and the app calls
 `AudioOut::resume` when playback starts. There is no filesystem in the browser, so saving and WAV
@@ -107,7 +107,7 @@ channel for the running window, is roadmap item 1 in the README.
 
 ## Where to add things
 
-These match [CONTRIBUTING.md](https://github.com/MustafaYusufYalcin/beatcraft/blob/main/CONTRIBUTING.md).
+These match [CONTRIBUTING.md](https://github.com/MustafaYusufYalcin/groovecraft/blob/main/CONTRIBUTING.md).
 
 - **An instrument:** add a variant to `InstKind` in `model.rs` (add it to `ALL`, `label`, `is_drum`,
   `default_params` and `default_color`) and its sound to `Voice::sample` in `synth.rs`. `channel.add`

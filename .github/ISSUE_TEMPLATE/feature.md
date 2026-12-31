@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: An idea for BeatCraft
+about: An idea for GrooveCraft
 labels: enhancement
 ---
 

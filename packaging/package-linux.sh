@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds BeatCraft for Linux: dist/beatcraft-<version>-linux-<arch>.tar.gz and, on x86_64, an .AppImage.
+# Builds GrooveCraft for Linux: dist/groovecraft-<version>-linux-<arch>.tar.gz and, on x86_64, an .AppImage.
 # Build needs (Debian/Ubuntu): sudo apt install build-essential pkg-config libasound2-dev \
 #   libx11-dev libxcursor-dev libxrandr-dev libxi-dev libxkbcommon-dev libwayland-dev libgl1-mesa-dev
 # The AppImage needs appimagetool: set APPIMAGETOOL to an executable, or it downloads the pinned 1.9.1 (x86_64 only).
@@ -8,8 +8,8 @@ cd "$(dirname "$0")/.."
 
 VERSION="$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
 ARCH="$(uname -m)"
-APP_ID="io.github.mustafayusufyalcin.beatcraft"
-BASE="beatcraft-$VERSION-linux-$ARCH"
+APP_ID="io.github.mustafayusufyalcin.groovecraft"
+BASE="groovecraft-$VERSION-linux-$ARCH"
 OUT="dist/$BASE"
 TOOL_URL="https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage"
 TOOL_SHA256="ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0"
@@ -21,7 +21,7 @@ write_desktop() { # $1 = file, $2 = Exec value
   cat > "$1" <<DESK
 [Desktop Entry]
 Type=Application
-Name=BeatCraft
+Name=GrooveCraft
 Comment=Pattern-based music studio
 Exec=$2
 Icon=$APP_ID
@@ -33,32 +33,32 @@ DESK
 
 install_tree() { # $1 = prefix holding bin/ and share/
   mkdir -p "$1/bin" "$1/share/applications"
-  cp "target/release/BeatCraft" "$1/bin/beatcraft"
-  cp "target/release/beatcraft-cli" "$1/bin/beatcraft-cli"
-  strip "$1/bin/beatcraft" "$1/bin/beatcraft-cli" || true
-  chmod 755 "$1/bin/beatcraft" "$1/bin/beatcraft-cli"
+  cp "target/release/GrooveCraft" "$1/bin/groovecraft"
+  cp "target/release/groovecraft-cli" "$1/bin/groovecraft-cli"
+  strip "$1/bin/groovecraft" "$1/bin/groovecraft-cli" || true
+  chmod 755 "$1/bin/groovecraft" "$1/bin/groovecraft-cli"
   for n in 128 256 512; do
     mkdir -p "$1/share/icons/hicolor/${n}x${n}/apps"
     cp "packaging/icons/hicolor/${n}x${n}/apps/$APP_ID.png" "$1/share/icons/hicolor/${n}x${n}/apps/$APP_ID.png"
   done
-  write_desktop "$1/share/applications/$APP_ID.desktop" beatcraft
+  write_desktop "$1/share/applications/$APP_ID.desktop" groovecraft
 }
 
 # --- tarball ---
 rm -rf "$OUT"
 install_tree "$OUT"
-mkdir -p "$OUT/share/doc/beatcraft"
-cp packaging/README.txt LICENSE-MIT LICENSE-APACHE NOTICE "$OUT/share/doc/beatcraft/"
+mkdir -p "$OUT/share/doc/groovecraft"
+cp packaging/README.txt LICENSE-MIT LICENSE-APACHE NOTICE "$OUT/share/doc/groovecraft/"
 cat > "$OUT/install.sh" <<'INST'
 #!/bin/bash
-# Installs BeatCraft for the current user (no root needed).
+# Installs GrooveCraft for the current user (no root needed).
 set -e
 cd "$(dirname "$0")"
 mkdir -p ~/.local
 cp -R bin share ~/.local/
-sed -i.bak "s|^Exec=.*|Exec=$HOME/.local/bin/beatcraft|" ~/.local/share/applications/io.github.mustafayusufyalcin.beatcraft.desktop
-rm -f ~/.local/share/applications/io.github.mustafayusufyalcin.beatcraft.desktop.bak
-echo "BeatCraft installed. Find it in your app menu, or run ~/.local/bin/beatcraft"
+sed -i.bak "s|^Exec=.*|Exec=$HOME/.local/bin/groovecraft|" ~/.local/share/applications/io.github.mustafayusufyalcin.groovecraft.desktop
+rm -f ~/.local/share/applications/io.github.mustafayusufyalcin.groovecraft.desktop.bak
+echo "GrooveCraft installed. Find it in your app menu, or run ~/.local/bin/groovecraft"
 INST
 chmod +x "$OUT/install.sh"
 tar -C dist -czf "$OUT.tar.gz" "$BASE"
@@ -84,24 +84,24 @@ else
     fi
     chmod +x "$TOOL"
   fi
-  APPDIR="dist/BeatCraft.AppDir"
+  APPDIR="dist/GrooveCraft.AppDir"
   rm -rf "$APPDIR"
   install_tree "$APPDIR/usr"
   cat > "$APPDIR/AppRun" <<'RUN'
 #!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"
-exec "$HERE/usr/bin/beatcraft" "$@"
+exec "$HERE/usr/bin/groovecraft" "$@"
 RUN
   chmod +x "$APPDIR/AppRun"
-  write_desktop "$APPDIR/$APP_ID.desktop" beatcraft
+  write_desktop "$APPDIR/$APP_ID.desktop" groovecraft
   cp "packaging/icons/hicolor/256x256/apps/$APP_ID.png" "$APPDIR/$APP_ID.png"
   ln -s "$APP_ID.png" "$APPDIR/.DirIcon"
-  ARCH=x86_64 "$TOOL" --appimage-extract-and-run "$APPDIR" "dist/beatcraft-$VERSION-linux-$ARCH.AppImage"
-  chmod +x "dist/beatcraft-$VERSION-linux-$ARCH.AppImage"
+  ARCH=x86_64 "$TOOL" --appimage-extract-and-run "$APPDIR" "dist/groovecraft-$VERSION-linux-$ARCH.AppImage"
+  chmod +x "dist/groovecraft-$VERSION-linux-$ARCH.AppImage"
   rm -rf "$APPDIR"
   [[ -n "$DOWNLOADED" ]] && rm -f "$DOWNLOADED"
-  FILES+=("beatcraft-$VERSION-linux-$ARCH.AppImage")
-  echo "Done: dist/beatcraft-$VERSION-linux-$ARCH.AppImage"
+  FILES+=("groovecraft-$VERSION-linux-$ARCH.AppImage")
+  echo "Done: dist/groovecraft-$VERSION-linux-$ARCH.AppImage"
 fi
 
 (cd dist && sha256sum "${FILES[@]}" > "SHA256SUMS-linux.txt")

@@ -1,6 +1,6 @@
 # Releasing
 
-This page describes how a BeatCraft release is put together. The steps are what the files in the
+This page describes how a GrooveCraft release is put together. The steps are what the files in the
 repository do; nothing here runs on its own except the two workflows when a tag is pushed.
 
 ## 1. Bump the version
@@ -8,24 +8,24 @@ repository do; nothing here runs on its own except the two workflows when a tag 
 The version lives in one place: `version = "…"` in the `[package]` section of `Cargo.toml`.
 Change it, run `cargo build` so `Cargo.lock` follows, and commit. That one number is used for:
 
-- `BeatCraft --version` and `beatcraft-cli --version`;
+- `GrooveCraft --version` and `groovecraft-cli --version`;
 - the `serverInfo.version` the MCP server reports;
-- the names of the packages (`beatcraft-<version>-…`) and the macOS app's version, because the
+- the names of the packages (`groovecraft-<version>-…`) and the macOS app's version, because the
   packaging scripts read the first `version` line of `Cargo.toml`.
 
 ## 2. Packaging scripts
 
-Each system has a script (details in [PACKAGING.md](https://github.com/MustafaYusufYalcin/beatcraft/blob/main/PACKAGING.md)).
+Each system has a script (details in [PACKAGING.md](https://github.com/MustafaYusufYalcin/groovecraft/blob/main/PACKAGING.md)).
 They write to `dist/`, which is not tracked by git.
 
 | System | Script | Output |
 |---|---|---|
-| macOS | `bash packaging/package-macos.sh` (`--universal` for Apple Silicon and Intel together) | `beatcraft-<ver>-macos-<arch>.dmg` and `.zip`, a separate `beatcraft-cli-<ver>-macos-<arch>.zip`, and `SHA256SUMS-macos.txt` |
-| Windows | `packaging\package-windows.ps1` | `beatcraft-<ver>-windows-x64-portable.zip` (flat: `BeatCraft.exe`, `beatcraft-cli.exe`, README and licences) and `SHA256SUMS-windows.txt` |
-| Linux | `bash packaging/package-linux.sh` | `beatcraft-<ver>-linux-<arch>.tar.gz` (`bin/beatcraft`, `bin/beatcraft-cli`, `share/` with the desktop file and icons, and an `install.sh` that installs for the current user) and, on x86_64, `beatcraft-<ver>-linux-<arch>.AppImage` and `SHA256SUMS-linux.txt` |
+| macOS | `bash packaging/package-macos.sh` (`--universal` for Apple Silicon and Intel together) | `groovecraft-<ver>-macos-<arch>.dmg` and `.zip`, a separate `groovecraft-cli-<ver>-macos-<arch>.zip`, and `SHA256SUMS-macos.txt` |
+| Windows | `packaging\package-windows.ps1` | `groovecraft-<ver>-windows-x64-portable.zip` (flat: `GrooveCraft.exe`, `groovecraft-cli.exe`, README and licences) and `SHA256SUMS-windows.txt` |
+| Linux | `bash packaging/package-linux.sh` | `groovecraft-<ver>-linux-<arch>.tar.gz` (`bin/groovecraft`, `bin/groovecraft-cli`, `share/` with the desktop file and icons, and an `install.sh` that installs for the current user) and, on x86_64, `groovecraft-<ver>-linux-<arch>.AppImage` and `SHA256SUMS-linux.txt` |
 
 The icon files are `packaging/icon.png`, `packaging/icon.ico` and the Linux set in `packaging/icons/hicolor/`;
-`BeatCraft --write-icon <file> <size>` redraws them. The app id is `io.github.mustafayusufyalcin.beatcraft` (macOS bundle identifier,
+`GrooveCraft --write-icon <file> <size>` redraws them. The app id is `io.github.mustafayusufyalcin.groovecraft` (macOS bundle identifier,
 Linux desktop file and icon names, window app id). Asset names are lowercase because that is how installers read them.
 
 ## 3. Tag and push
@@ -33,11 +33,11 @@ Linux desktop file and icon names, window app id). Asset names are lowercase bec
 The workflows in `.github/workflows/` start on a tag that begins with `v` (for example `v0.1.1`),
 and can also be started by hand from the Actions tab.
 
-**Package BeatCraft** (`release.yml`)
+**Package GrooveCraft** (`release.yml`)
 
 - Builds on Windows, macOS (Apple Silicon and Intel, joined into one universal app) and Ubuntu 22.04,
   by running the matching packaging script. Linux first installs the build libraries. Each platform then
-  runs a self-check that fails the job if the package is wrong (executables present, `beatcraft-cli list`
+  runs a self-check that fails the job if the package is wrong (executables present, `groovecraft-cli list`
   works, the Windows `ProductVersion` matches the Cargo version, the macOS bundle id and the AppImage
   desktop file are right).
 - Uploads the packages and the per-system checksum file as workflow artifacts on every run.
@@ -67,7 +67,7 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 or on macOS:
 
 ```sh
-grep beatcraft-0.2.0-macos-arm64.zip SHA256SUMS.txt | shasum -a 256 -c
+grep groovecraft-0.3.0-macos-arm64.zip SHA256SUMS.txt | shasum -a 256 -c
 ```
 
 (with your own file name).

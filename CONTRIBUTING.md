@@ -1,14 +1,14 @@
-# Contributing to BeatCraft
+# Contributing to GrooveCraft
 
-Thanks for helping! BeatCraft is a small Rust codebase, so most changes touch one or two files.
+Thanks for helping! GrooveCraft is a small Rust codebase, so most changes touch one or two files.
 
 ## Getting set up
 
 ```sh
-git clone https://github.com/MustafaYusufYalcin/beatcraft
-cd beatcraft
-cargo run --bin BeatCraft          # the app
-cargo run --bin beatcraft-cli list # the command layer
+git clone https://github.com/MustafaYusufYalcin/groovecraft
+cd groovecraft
+cargo run --bin GrooveCraft          # the app
+cargo run --bin groovecraft-cli list # the command layer
 ```
 
 Linux needs the ALSA and windowing headers listed in the README. For the browser build see the README.
@@ -21,7 +21,7 @@ Linux needs the ALSA and windowing headers listed in the README. For the browser
 | `src/synth.rs` | How the built-in instruments and insert effects sound |
 | `src/engine.rs` | Audio rendering, the mixer, WAV export |
 | `src/commands.rs` | Every command the CLI and MCP server can run |
-| `src/bin/beatcraft-cli.rs` | The CLI and the MCP server |
+| `src/bin/groovecraft-cli.rs` | The CLI and the MCP server |
 | `tests/cli.rs` and the `#[cfg(test)]` modules at the bottom of `model.rs`, `synth.rs`, `engine.rs` and `commands.rs` | The tests (`cargo test`) |
 | `src/app.rs`, `rack.rs`, `piano.rs`, `playlist.rs`, `mixer.rs`, `widgets.rs` | The user interface |
 
@@ -38,9 +38,9 @@ Linux needs the ALSA and windowing headers listed in the README. For the browser
 ## Before you open a pull request
 
 - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` pass (CI runs the same checks).
-- If you changed sound, render something with `beatcraft-cli render` (or `examples/trap-beat.sh`)
+- If you changed sound, render something with `groovecraft-cli render` (or `examples/trap-beat.sh`)
   and listen to it.
-- If you changed the UI, add a screenshot (`BeatCraft --screenshot shot.png` writes one).
+- If you changed the UI, add a screenshot (`GrooveCraft --screenshot shot.png` writes one).
 - Keep pull requests focused: one feature or fix each.
 
 ## Ground rules

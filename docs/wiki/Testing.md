@@ -7,7 +7,7 @@ cargo test
 ```
 
 This runs 246 tests and takes a few seconds. They need no audio device, no network and no window.
-Tests that write files use names like `beatcraft-test-<process id>-<name>` in your temporary folder
+Tests that write files use names like `groovecraft-test-<process id>-<name>` in your temporary folder
 and remove them when they finish.
 
 Before you open a pull request run the same checks CI runs:
@@ -16,19 +16,19 @@ Before you open a pull request run the same checks CI runs:
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
-cargo check --target wasm32-unknown-unknown --bin BeatCraft
+cargo check --target wasm32-unknown-unknown --bin GrooveCraft
 ```
 
 The formatting rules are in `rustfmt.toml` at the repository root.
 
-## Why the unit tests run through `beatcraft-cli`
+## Why the unit tests run through `groovecraft-cli`
 
 `model.rs`, `synth.rs`, `engine.rs`, `commands.rs`, `edit.rs`, `midi.rs` and `sample.rs` are compiled
-into the `beatcraft-cli` binary (see [Architecture](Architecture)). The `BeatCraft` app binary also
+into the `groovecraft-cli` binary (see [Architecture](Architecture)). The `GrooveCraft` app binary also
 compiles them (all but `commands.rs`), so its entry in `Cargo.toml` has `test = false`: that way each
 shared module's tests run once, in the CLI binary, instead of twice. Unit tests live in a
 `#[cfg(test)] mod tests` at the bottom of each file. Integration tests are in `tests/cli.rs` and run the
-real binary through `env!("CARGO_BIN_EXE_beatcraft-cli")`.
+real binary through `env!("CARGO_BIN_EXE_groovecraft-cli")`.
 
 ## What the 246 tests cover
 
@@ -51,7 +51,7 @@ real binary through `env!("CARGO_BIN_EXE_beatcraft-cli")`.
 `.github/workflows/ci.yml` runs on every push to `main` and every pull request, on Ubuntu 22.04
 with the stable Rust toolchain. It installs the Linux build libraries and then runs the four checks
 above in order: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` and
-`cargo check --target wasm32-unknown-unknown --bin BeatCraft`. A warning from clippy fails the build.
+`cargo check --target wasm32-unknown-unknown --bin GrooveCraft`. A warning from clippy fails the build.
 
 ## Writing an audio test
 
@@ -89,10 +89,10 @@ a section in the [Command Reference](Command-Reference).
 ## What is not tested
 
 - The window (`app.rs`, `rack.rs`, `piano.rs`, `playlist.rs`, `mixer.rs`, `widgets.rs`): there are
-  no UI tests. Check UI changes by hand and attach a screenshot (`BeatCraft --screenshot shot.png`).
-  `--screenshot` always draws BeatCraft's own glass; to capture the system glass on macOS, start with
-  `BEATCRAFT_DEBUG_WINDOW_ID=1` (prints the window number for `screencapture -l`) and
-  `BEATCRAFT_DEBUG_NO_ACTIVATE=1` (the window opens behind the active app and takes no focus).
+  no UI tests. Check UI changes by hand and attach a screenshot (`GrooveCraft --screenshot shot.png`).
+  `--screenshot` always draws GrooveCraft's own glass; to capture the system glass on macOS, start with
+  `GROOVECRAFT_DEBUG_WINDOW_ID=1` (prints the window number for `screencapture -l`) and
+  `GROOVECRAFT_DEBUG_NO_ACTIVATE=1` (the window opens behind the active app and takes no focus).
 - Real audio devices and the audio callback: tests use the offline renderer.
 - The Windows and Linux packages and the macOS bundle: CI does not build them.
 - The browser build beyond `cargo check --target wasm32-unknown-unknown`: it is not run in a

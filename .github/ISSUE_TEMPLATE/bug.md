@@ -11,4 +11,4 @@ labels: bug
 **How to reproduce**
 1.
 
-**System:** OS and version, BeatCraft version (`BeatCraft --version`), native or browser
+**System:** OS and version, GrooveCraft version (`GrooveCraft --version`), native or browser

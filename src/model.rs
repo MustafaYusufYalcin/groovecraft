@@ -1,4 +1,4 @@
-//! Project data: channels, patterns, playlist, mixer, and the timing and gain rules BeatCraft uses.
+//! Project data: channels, patterns, playlist, mixer, and the timing and gain rules GrooveCraft uses.
 
 use serde::{Deserialize, Serialize};
 
@@ -1467,7 +1467,7 @@ impl Project {
     /// Reads a project without touching the files its sampler channels name; their audio stays
     /// empty until [`Project::load_samples`] (or [`SampleSlot::reload`]) reads it.
     pub fn from_json_without_samples(text: &str) -> Result<Project, String> {
-        let mut p: Project = serde_json::from_str(text).map_err(|e| format!("not a BeatCraft project: {e}"))?;
+        let mut p: Project = serde_json::from_str(text).map_err(|e| format!("not a GrooveCraft project: {e}"))?;
         p.sanitize();
         Ok(p)
     }
@@ -2167,7 +2167,7 @@ pub(crate) mod tests {
     #[test]
     fn from_json_rejects_garbage() {
         let e = Project::from_json("{\"nope\": 1}").unwrap_err();
-        assert!(e.starts_with("not a BeatCraft project"), "{e}");
+        assert!(e.starts_with("not a GrooveCraft project"), "{e}");
     }
 
     #[test]

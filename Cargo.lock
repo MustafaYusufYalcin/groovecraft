@@ -129,30 +129,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
-name = "beatcraft"
-version = "0.2.0"
-dependencies = [
- "cpal",
- "eframe",
- "egui",
- "hound",
- "image",
- "midly",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "raw-window-handle",
- "rtrb",
- "serde",
- "serde_json",
- "wasm-bindgen-futures",
- "web-sys",
- "web-time",
- "winit",
- "winresource",
-]
-
-[[package]]
 name = "bit-set"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -915,6 +891,30 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2c4ee00b289aba7a9e5306d57c2d05499b2e5dc427f84ac708bd2c090212cf3e"
 dependencies = [
  "gl_generator",
+]
+
+[[package]]
+name = "groovecraft"
+version = "0.2.0"
+dependencies = [
+ "cpal",
+ "eframe",
+ "egui",
+ "hound",
+ "image",
+ "midly",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "raw-window-handle",
+ "rtrb",
+ "serde",
+ "serde_json",
+ "wasm-bindgen-futures",
+ "web-sys",
+ "web-time",
+ "winit",
+ "winresource",
 ]
 
 [[package]]

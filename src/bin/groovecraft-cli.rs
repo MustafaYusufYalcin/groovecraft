@@ -1,4 +1,4 @@
-//! beatcraft-cli: run BeatCraft commands on a project file, render it, or serve them over MCP.
+//! groovecraft-cli: run GrooveCraft commands on a project file, render it, or serve them over MCP.
 
 #[path = "../commands.rs"]
 mod commands;
@@ -19,6 +19,11 @@ mod model;
 #[allow(dead_code)]
 #[path = "../sample.rs"]
 mod sample;
+// Only the GUI uses the store; it is here so its tests run with the other unit tests.
+#[cfg(test)]
+#[allow(dead_code)]
+#[path = "../store.rs"]
+mod store;
 #[allow(dead_code)]
 #[path = "../synth.rs"]
 mod synth;
@@ -27,16 +32,16 @@ use serde_json::{json, Value};
 use std::io::{BufRead, Write};
 use std::path::{Component, Path, PathBuf};
 
-const USAGE: &str = "beatcraft-cli — drive BeatCraft from scripts and AI agents
+const USAGE: &str = "groovecraft-cli — drive GrooveCraft from scripts and AI agents
 
-  beatcraft-cli list                                   list every command and its parameters
-  beatcraft-cli run <project.json> <command> [json]    run one command (the file is created if missing)
-  beatcraft-cli info <project.json>                    print a project summary
-  beatcraft-cli render <project.json> <out.wav>        render the song to a WAV file
-  beatcraft-cli mcp [--automation-read-root DIR]... [--automation-write-root DIR]...
+  groovecraft-cli list                                   list every command and its parameters
+  groovecraft-cli run <project.json> <command> [json]    run one command (the file is created if missing)
+  groovecraft-cli info <project.json>                    print a project summary
+  groovecraft-cli render <project.json> <out.wav>        render the song to a WAV file
+  groovecraft-cli mcp [--automation-read-root DIR]... [--automation-write-root DIR]...
                                                        serve the commands as an MCP server on stdio,
                                                        optionally confined to folders
-  beatcraft-cli --version";
+  groovecraft-cli --version";
 
 fn load(path: &Path, create_if_missing: bool) -> Result<model::Project, String> {
     if !path.exists() {
@@ -56,7 +61,7 @@ fn main() {
     let out = match args.first().map(String::as_str) {
         Some("list") => Ok(commands::list_json()),
         Some("--version") => {
-            println!("beatcraft-cli {}", env!("CARGO_PKG_VERSION"));
+            println!("groovecraft-cli {}", env!("CARGO_PKG_VERSION"));
             return;
         }
         Some("info") if args.len() == 2 => load(Path::new(&args[1]), false).map(|p| commands::info(&p)),
@@ -188,7 +193,7 @@ struct Session {
 fn tools() -> Value {
     let obj = |props: Value, req: &[&str]| json!({"type": "object", "properties": props, "required": req});
     json!([
-        {"name": "list_commands", "description": "Every BeatCraft command with its parameters.", "inputSchema": obj(json!({}), &[])},
+        {"name": "list_commands", "description": "Every GrooveCraft command with its parameters.", "inputSchema": obj(json!({}), &[])},
         {"name": "execute", "description": "Run one command (ids from list_commands) on the open project. The project is saved after each change when it has a file.",
          "inputSchema": obj(json!({"command": {"type": "string"}, "params": {"type": "object"}}), &["command"])},
         {"name": "batch", "description": "Run several commands in order; stops at the first error.",
@@ -322,8 +327,8 @@ fn mcp(roots: Option<Roots>) {
             "initialize" => json!({"result": {
                 "protocolVersion": params.get("protocolVersion").cloned().unwrap_or(json!("2025-06-18")),
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "beatcraft", "version": env!("CARGO_PKG_VERSION")},
-                "instructions": "BeatCraft is a pattern-based beat maker. Steps are 1/16 notes (16 per bar). Typical flow: open_project or execute project.new, add channels (channel.add), light steps (step.set / step.fill) and add notes (note.add, key 60 = C5), place patterns on the playlist (clip.add), then export_wav. Use batch for several changes."
+                "serverInfo": {"name": "groovecraft", "version": env!("CARGO_PKG_VERSION")},
+                "instructions": "GrooveCraft is a pattern-based beat maker. Steps are 1/16 notes (16 per bar). Typical flow: open_project or execute project.new, add channels (channel.add), light steps (step.set / step.fill) and add notes (note.add, key 60 = C5), place patterns on the playlist (clip.add), then export_wav. Use batch for several changes."
             }}),
             "ping" => json!({"result": {}}),
             "tools/list" => json!({"result": {"tools": tools()}}),

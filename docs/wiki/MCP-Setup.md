@@ -1,7 +1,7 @@
 # MCP Setup
 
-`beatcraft-cli mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server. It lets
-an AI assistant build, inspect and render BeatCraft projects with the same commands as the
+`groovecraft-cli mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server. It lets
+an AI assistant build, inspect and render GrooveCraft projects with the same commands as the
 [Command Reference](Command-Reference).
 
 ## What the server is
@@ -13,7 +13,7 @@ an AI assistant build, inspect and render BeatCraft projects with the same comma
   announces is `tools`. Any other method gets the error `-32601`.
 - **Notifications:** a message without an `id` (such as `notifications/initialized`) gets no reply.
 - **`initialize`:** the reply echoes the client's `protocolVersion` (or `2025-06-18` if it sent
-  none), names the server `beatcraft` with the crate version, and includes short usage
+  none), names the server `groovecraft` with the crate version, and includes short usage
   instructions for the assistant.
 - **Session:** the server holds one project in memory. It starts as an empty project with no
   file. Nothing is written to disk until `open_project` or `save_project` gives the session a file.
@@ -47,7 +47,7 @@ The input schemas are the usual JSON Schema objects, for example:
 
 Tool-specific errors: `unknown tool `x``, ``missing `command` ``, ``missing `steps` ``,
 ``missing `path` ``, `no file yet: pass `path`` (from `save_project`) and
-`not a BeatCraft project: …` (from `open_project` on a file that is not a project).
+`not a GrooveCraft project: …` (from `open_project` on a file that is not a project).
 
 ### Saving, and what a failed batch leaves behind
 
@@ -65,39 +65,39 @@ Tool-specific errors: `unknown tool `x``, ``missing `command` ``, ``missing `ste
 
 ## Connect a client
 
-Use an absolute path to `beatcraft-cli` (for example `/home/you/beatcraft/target/release/beatcraft-cli`)
-in place of `beatcraft-cli` if it is not on your `PATH`. Where each client keeps its configuration
+Use an absolute path to `groovecraft-cli` (for example `/home/you/groovecraft/target/release/groovecraft-cli`)
+in place of `groovecraft-cli` if it is not on your `PATH`. Where each client keeps its configuration
 can change between versions, so the client's own documentation wins over the locations below.
 
 **Claude Code**
 
 ```sh
-claude mcp add beatcraft -- beatcraft-cli mcp
+claude mcp add groovecraft -- groovecraft-cli mcp
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`) and **Cursor** (`~/.cursor/mcp.json`, or
 `.cursor/mcp.json` inside a project):
 
 ```json
-{"mcpServers": {"beatcraft": {"command": "beatcraft-cli", "args": ["mcp"]}}}
+{"mcpServers": {"groovecraft": {"command": "groovecraft-cli", "args": ["mcp"]}}}
 ```
 
 **Codex CLI** (`~/.codex/config.toml`):
 
 ```toml
-[mcp_servers.beatcraft]
-command = "beatcraft-cli"
+[mcp_servers.groovecraft]
+command = "groovecraft-cli"
 args = ["mcp"]
 ```
 
 **VS Code** (`.vscode/mcp.json`):
 
 ```json
-{"servers": {"beatcraft": {"type": "stdio", "command": "beatcraft-cli", "args": ["mcp"]}}}
+{"servers": {"groovecraft": {"type": "stdio", "command": "groovecraft-cli", "args": ["mcp"]}}}
 ```
 
 Restart the client after changing its configuration, then ask it to list its tools. You should see
-the seven BeatCraft tools.
+the seven GrooveCraft tools.
 
 ## Talk to it by hand
 
@@ -113,12 +113,12 @@ not json
 {"jsonrpc":"2.0","id":5,"method":"ping"}
 ```
 
-and run `beatcraft-cli mcp < hs.in`. There are six replies (the notification gets none). Long
+and run `groovecraft-cli mcp < hs.in`. There are six replies (the notification gets none). Long
 lines are cut here with `…`:
 
 ```
-{"id":1,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"instructions":"BeatCraft is a pattern-based beat maker. Steps are 1/16 notes (16 per bar). Typical flow: open_project or execute project.new, add channels (channel.add), light steps (step.set / step.fill) and add notes (note.add, key 60 = C5), place patterns on the p …
-{"id":2,"jsonrpc":"2.0","result":{"tools":[{"description":"Every BeatCraft command with its parameters.","inputSchema":{"properties":{},"required":[],"type":"object"},"name":"list_commands"},{"description":"Run one command (ids from list_commands) on the open project. The project is saved after each change when it has a file."," …
+{"id":1,"jsonrpc":"2.0","result":{"capabilities":{"tools":{}},"instructions":"GrooveCraft is a pattern-based beat maker. Steps are 1/16 notes (16 per bar). Typical flow: open_project or execute project.new, add channels (channel.add), light steps (step.set / step.fill) and add notes (note.add, key 60 = C5), place patterns on the p …
+{"id":2,"jsonrpc":"2.0","result":{"tools":[{"description":"Every GrooveCraft command with its parameters.","inputSchema":{"properties":{},"required":[],"type":"object"},"name":"list_commands"},{"description":"Run one command (ids from list_commands) on the open project. The project is saved after each change when it has a file."," …
 {"id":3,"jsonrpc":"2.0","result":{"content":[{"text":"{\n  \"tempo\": 90.0\n}","type":"text"}],"isError":false}}
 {"error":{"code":-32700,"message":"parse error"},"id":null,"jsonrpc":"2.0"}
 {"error":{"code":-32601,"message":"method not found: nope"},"id":4,"jsonrpc":"2.0"}
@@ -127,10 +127,10 @@ lines are cut here with `…`:
 
 ## Example prompts
 
-- "Open `~/beats/night.beatcraft.json` in BeatCraft and make a 140 BPM trap beat: kick and snare,
+- "Open `~/beats/night.groovecraft.json` in GrooveCraft and make a 140 BPM trap beat: kick and snare,
   a busy hi-hat, a deep sub bass and a pad. Export it as `night.wav` and tell me the tempo
-  BeatCraft measured."
-- "Look at my current BeatCraft project and describe what is in it. Then add a second pattern with
+  GrooveCraft measured."
+- "Look at my current GrooveCraft project and describe what is in it. Then add a second pattern with
   a half-time version of the drums and put it on the playlist after bar 8."
 - "Turn the reverb up on my snare and add a delay to the lead. Remember the effect has to be
   loaded in a slot before its amount makes a sound."
@@ -141,7 +141,7 @@ By default the server is **unconfined**: it reads and writes any path the client
 permissions of the user who started it. To confine it, pass root folders when you start it:
 
 ```sh
-beatcraft-cli mcp --automation-read-root ~/beats --automation-write-root ~/beats
+groovecraft-cli mcp --automation-read-root ~/beats --automation-write-root ~/beats
 ```
 
 Each flag may be repeated, and `--flag DIR` and `--flag=DIR` both work. Roots must be existing
@@ -171,7 +171,7 @@ Once at least one root flag is given the server is confined:
 Example client configuration with both flags:
 
 ```json
-{"mcpServers": {"beatcraft": {"command": "beatcraft-cli", "args": ["mcp", "--automation-read-root", "/home/you/beats", "--automation-write-root", "/home/you/beats"]}}}
+{"mcpServers": {"groovecraft": {"command": "groovecraft-cli", "args": ["mcp", "--automation-read-root", "/home/you/beats", "--automation-write-root", "/home/you/beats"]}}}
 ```
 
 Not covered: commands that take no path still change the open project in memory, and the desktop app
@@ -185,6 +185,6 @@ is not confined. The one-shot subcommands (`run`, `info`, `render`) are not affe
 - **No undo.** Changes to a bound file are saved immediately and cannot be taken back, except by
   your own backups.
 - **No control of the running window.** The server edits project files; it cannot drive an open
-  BeatCraft window yet, and the window does not reload a file that changes underneath it.
+  GrooveCraft window yet, and the window does not reload a file that changes underneath it.
 - **One project per session**, no progress reports while a long song renders, and no resources or
   prompts, only tools.

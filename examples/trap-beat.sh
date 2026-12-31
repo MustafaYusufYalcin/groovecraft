@@ -1,10 +1,10 @@
 #!/bin/bash
-# Builds a short trap beat with beatcraft-cli, the same commands an AI agent sends over MCP.
+# Builds a short trap beat with groovecraft-cli, the same commands an AI agent sends over MCP.
 # Usage: examples/trap-beat.sh [project.json] [out.wav]
 set -euo pipefail
-P="${1:-midnight-trap.beatcraft.json}"
+P="${1:-midnight-trap.groovecraft.json}"
 OUT="${2:-midnight-trap.wav}"
-CLI="${BEATCRAFT_CLI:-beatcraft-cli}"
+CLI="${GROOVECRAFT_CLI:-groovecraft-cli}"
 run() { "$CLI" run "$P" "$@" >/dev/null; }
 
 rm -f "$P"

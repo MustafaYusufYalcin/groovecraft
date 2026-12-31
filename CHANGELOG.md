@@ -2,23 +2,32 @@
 
 ## Unreleased
 
+- **BeatCraft is now GrooveCraft.** Another drum machine has carried the name BeatCraft for years, so the app has a new
+  one. Nothing about your music changes: projects named `.beatcraft.json`, the `Music/BeatCraft` folder with its
+  autosave and settings, and projects saved in the browser build are still found and opened. New saves go to
+  `Music/GrooveCraft` as `.groovecraft.json`; your old projects are never moved, renamed or changed. If the same
+  project exists under both names, the newest copy is the one shown.
+- Renamed with it: the programs (`GrooveCraft`, `groovecraft-cli`), the packages (`groovecraft-<version>-<os>-<arch>…`),
+  the app id (`io.github.mustafayusufyalcin.groovecraft`), the MCP server name (`groovecraft`), the repository, the web
+  address and the `GROOVECRAFT_*` environment variables. Scripts and MCP client settings that call `beatcraft-cli` need
+  the new name. The new app installs next to an old BeatCraft instead of replacing it, so remove the old one yourself.
 - No more colour strips at the panel edges while the window is resized: the glass backdrop now follows the panels of the
   same frame instead of the previous one.
 - Editing a large project no longer makes the audio wait: the window and the audio callback no longer share a lock. Edits,
   transport changes and notes travel through a lock-free queue, the callback publishes the playhead and meters as plain
   numbers, and the old project is freed on the window's side, never inside the callback.
 - System glass on macOS 26 and later: the glass surfaces (top strip, transport, browser, mixer, floating windows,
-  menus and tooltips) are now the operating system's own glass material instead of BeatCraft's imitation, with the
+  menus and tooltips) are now the operating system's own glass material instead of GrooveCraft's imitation, with the
   playlist showing through it. Appearance still has the Clear to Tinted slider (Clear is the system's clear style, the
   rest the regular style, with the picture behind the glass getting darker toward Tinted); with "Follow system setting" the system's own slider decides. The window's title bar sits
   under the top strip, which also drags the window and maximises on a double click. Everywhere else (the browser,
-  Windows, Linux, older macOS) and for `--screenshot` the BeatCraft look is used; `--glass-backend shader` picks it for
+  Windows, Linux, older macOS) and for `--screenshot` the GrooveCraft look is used; `--glass-backend shader` picks it for
   one run.
 - Glass look: the toolbar, browser, mixer and every floating window are now translucent glass that blurs and tints
   what is behind it (bright content is toned down, dark content shows through), with the playlist and piano-roll grids staying solid. VIEW, Appearance… opens a slider
   from Clear to Tinted (live) with a Glass on/off switch, a Reset button and, on macOS, "Follow system setting",
   which starts from the system's own glass setting (and Reduce transparency). The settings are saved apart from
-  projects. `BeatCraft --glass off` (or a number from 0 to 1) overrides them for one run. With Glass off the app looks
+  projects. `GrooveCraft --glass off` (or a number from 0 to 1) overrides them for one run. With Glass off the app looks
   as it did before. If the graphics driver cannot do the blur, the panels fall back to a flat tinted fill.
 - Automation curve shapes: shift-click a point in an automation clip's curve editor or an automation lane to
   cycle the segment that starts there between Line, Hold (the value jumps at the next point) and Smooth (an

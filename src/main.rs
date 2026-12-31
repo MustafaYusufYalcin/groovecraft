@@ -1,4 +1,4 @@
-//! BeatCraft — a pattern-based music studio (channel rack, piano roll, playlist, mixer).
+//! GrooveCraft — a pattern-based music studio (channel rack, piano roll, playlist, mixer).
 
 // No console window behind the app in Windows release builds.
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
@@ -92,7 +92,7 @@ fn main() -> eframe::Result<()> {
             }
             a if a.ends_with(".json") && !a.starts_with("--") => open = Some(PathBuf::from(a)),
             "--version" => {
-                println!("BeatCraft {}", env!("CARGO_PKG_VERSION"));
+                println!("GrooveCraft {}", env!("CARGO_PKG_VERSION"));
                 return Ok(());
             }
             _ => {}
@@ -119,8 +119,8 @@ fn main() -> eframe::Result<()> {
         .with_transparent(native_glass)
         .with_inner_size([1600.0, 960.0])
         .with_min_inner_size([1100.0, 700.0])
-        .with_title("BeatCraft")
-        .with_app_id("io.github.mustafayusufyalcin.beatcraft")
+        .with_title("GrooveCraft")
+        .with_app_id("io.github.mustafayusufyalcin.groovecraft")
         .with_icon(std::sync::Arc::new(icon::icon_data()));
     if cfg!(target_os = "macos") && native_glass {
         // the glass strip runs under the title bar, with the window buttons on top of it
@@ -129,7 +129,7 @@ fn main() -> eframe::Result<()> {
     #[allow(unused_mut)]
     let mut options = eframe::NativeOptions { viewport, ..Default::default() };
     #[cfg(target_os = "macos")]
-    if std::env::var_os("BEATCRAFT_DEBUG_NO_ACTIVATE").is_some() {
+    if std::env::var_os("GROOVECRAFT_DEBUG_NO_ACTIVATE").is_some() {
         // for scripted runs: start behind the active app instead of taking its focus
         options.viewport = options.viewport.with_active(false);
         options.event_loop_builder = Some(Box::new(|builder| {
@@ -137,10 +137,10 @@ fn main() -> eframe::Result<()> {
             builder.with_activate_ignoring_other_apps(false);
         }));
     }
-    eframe::run_native("BeatCraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc, screenshot, open, glass, native_glass)))))
+    eframe::run_native("GrooveCraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc, screenshot, open, glass, native_glass)))))
 }
 
-/// Web build: started by trunk from index.html (canvas id "beatcraft").
+/// Web build: started by trunk from index.html (canvas id "groovecraft").
 #[cfg(target_arch = "wasm32")]
 fn main() {
     use eframe::wasm_bindgen::JsCast;
@@ -148,9 +148,9 @@ fn main() {
     wasm_bindgen_futures::spawn_local(async {
         let canvas = web_sys::window()
             .and_then(|w| w.document())
-            .and_then(|d| d.get_element_by_id("beatcraft"))
+            .and_then(|d| d.get_element_by_id("groovecraft"))
             .and_then(|e| e.dyn_into::<web_sys::HtmlCanvasElement>().ok())
-            .expect("canvas #beatcraft missing");
+            .expect("canvas #groovecraft missing");
         let _ = eframe::WebRunner::new().start(canvas, options, Box::new(|cc| Ok(Box::new(app::App::new(cc, None, None, None, false))))).await;
         if let Some(l) = web_sys::window().and_then(|w| w.document()).and_then(|d| d.get_element_by_id("loading")) {
             l.remove();

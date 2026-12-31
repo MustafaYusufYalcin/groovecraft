@@ -1,20 +1,20 @@
 [package]
-name = "beatcraft"
+name = "groovecraft"
 version = "0.2.0"
 edition = "2021"
-description = "BeatCraft - pattern-based beat making: step sequencer, piano roll, playlist and mixer"
+description = "GrooveCraft - pattern-based beat making: step sequencer, piano roll, playlist and mixer"
 license = "MIT OR Apache-2.0"
 authors = ["Mustafa Yusuf Yalçın", "Yusuf Arslan"]
-repository = "https://github.com/MustafaYusufYalcin/beatcraft"
+repository = "https://github.com/MustafaYusufYalcin/groovecraft"
 build = "build.rs"
-homepage = "https://mustafayusufyalcin.github.io/beatcraft/"
+homepage = "https://mustafayusufyalcin.github.io/groovecraft/"
 readme = "README.md"
 keywords = ["music", "audio", "sequencer", "mcp", "beat"]
 categories = ["multimedia::audio", "command-line-utilities"]
 exclude = ["docs/", ".github/", "index.html", "examples/"]
 
 [[bin]]
-name = "BeatCraft"
+name = "GrooveCraft"
 path = "src/main.rs"
 test = false
 

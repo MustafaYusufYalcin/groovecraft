@@ -1,11 +1,12 @@
 # Project File Format
 
-A BeatCraft project is one JSON file, usually named `something.beatcraft.json`. The app, the CLI
+A GrooveCraft project is one JSON file, usually named `something.groovecraft.json`
+(`something.beatcraft.json` before 0.3.0, still opened). The app, the CLI
 and the MCP server all read and write the same format. There is **no version field yet**: the
-format is whatever the current code writes, and it may change while BeatCraft is in alpha.
+format is whatever the current code writes, and it may change while GrooveCraft is in alpha.
 
 You can edit files by hand. Every field below must be present (a missing one gives
-`not a BeatCraft project: missing field `tempo` …`); unknown extra fields are ignored. Values that
+`not a GrooveCraft project: missing field `tempo` …`); unknown extra fields are ignored. Values that
 are out of range are repaired on load (see [What is repaired on load](#what-is-repaired-on-load)).
 
 ## Units
@@ -148,7 +149,7 @@ Fields marked *optional* may be missing; the default is in brackets.
 | `slots` | array of 10 | Each is `null` or one of `"Eq"`, `"Filter"`, `"Drive"`, `"Chorus"`, `"Delay"`, `"Reverb"`, `"Compressor"`, `"Limiter"`, `"Phaser"`, `"Flanger"` or `"Gate"` |
 | `slot_enabled` | array of 10 | *optional* A slot that is off is skipped [all `true`] |
 | `slot_mix` | array of 10 | *optional* Per-slot mix, 0 to 1 [all 1] |
-| `compressor` | Compressor | *optional* The compressor settings (see below). Written by BeatCraft; an old file's `comp` amount is turned into these on load |
+| `compressor` | Compressor | *optional* The compressor settings (see below). Written by GrooveCraft; an old file's `comp` amount is turned into these on load |
 | `route_to` | number | *optional* OUT bus: 0 is Master, 1 to 125 another insert [0] |
 | `send_to` | number or null | *optional* Aux SEND bus, 1 to 125, or null [null] |
 | `send_amount` | number | *optional* Aux send level, 0 to 1 [0] |
@@ -169,7 +170,7 @@ has one is repaired on load (see below).
 | `release_ms` | number | 5 to 1000 ms [100] |
 | `makeup_db` | number | 0 to 24 dB [0] |
 
-The older single `comp` amount on an insert (0 to 1) is still read, once, by older files. BeatCraft
+The older single `comp` amount on an insert (0 to 1) is still read, once, by older files. GrooveCraft
 never writes it.
 
 ### AutomationLane

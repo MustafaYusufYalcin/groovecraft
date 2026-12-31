@@ -991,7 +991,7 @@ mod tests {
     }
 
     fn temp_path(name: &str) -> std::path::PathBuf {
-        std::env::temp_dir().join(format!("beatcraft-test-{}-{name}", std::process::id()))
+        std::env::temp_dir().join(format!("groovecraft-test-{}-{name}", std::process::id()))
     }
 
     #[test]

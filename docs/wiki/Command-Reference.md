@@ -1,7 +1,7 @@
 # Command Reference
 
-BeatCraft has 43 commands. The `beatcraft-cli run` program, the MCP `execute` and `batch` tools
-and (for `song.export_wav`) `beatcraft-cli render` all run the same commands. Parameters are a JSON
+GrooveCraft has 43 commands. The `groovecraft-cli run` program, the MCP `execute` and `batch` tools
+and (for `song.export_wav`) `groovecraft-cli render` all run the same commands. Parameters are a JSON
 object; results are a JSON object.
 
 ## Conventions
@@ -50,7 +50,7 @@ Starts a new project, replacing the one in memory (or, through `run`, the projec
 Result: the same summary object as `project.info`. Error: ``unknown template `x` ``.
 
 ```sh
-beatcraft-cli run beat.json project.new '{"template": "demo"}'
+groovecraft-cli run beat.json project.new '{"template": "demo"}'
 ```
 
 ```json
@@ -85,7 +85,7 @@ its length in bars (it can be fractional, for example 1.25); a clip's `bar` is i
 `inspect_project`.
 
 ```sh
-beatcraft-cli run beat.json project.info
+groovecraft-cli run beat.json project.info
 ```
 
 ```json
@@ -116,7 +116,7 @@ beatcraft-cli run beat.json project.info
 Result: `{"name": …}`. Error: ``missing `name` ``.
 
 ```sh
-beatcraft-cli run beat.json project.rename '{"name": "Night Drive"}'
+groovecraft-cli run beat.json project.rename '{"name": "Night Drive"}'
 ```
 
 ```json
@@ -134,7 +134,7 @@ beatcraft-cli run beat.json project.rename '{"name": "Night Drive"}'
 Result: `{"tempo": …}`. Error: ``missing number `bpm` ``.
 
 ```sh
-beatcraft-cli run beat.json project.set_tempo '{"bpm": 128}'
+groovecraft-cli run beat.json project.set_tempo '{"bpm": 128}'
 ```
 
 ```json
@@ -153,7 +153,7 @@ Result: `{"swing": …}`, the snapped value (0.126 becomes 0.13). Error:
 ``missing number `amount` ``.
 
 ```sh
-beatcraft-cli run beat.json project.set_swing '{"amount": 0.2}'
+groovecraft-cli run beat.json project.set_swing '{"amount": 0.2}'
 ```
 
 ```json
@@ -176,7 +176,7 @@ Result: `{"channel": index, "name": …, "insert": …}`. Errors: ``missing `kin
 ``unknown instrument `x` `` (shown lower-cased with spaces and hyphens removed).
 
 ```sh
-beatcraft-cli run beat.json channel.add '{"kind": "E-keys"}'
+groovecraft-cli run beat.json channel.add '{"kind": "E-keys"}'
 ```
 
 ```json
@@ -200,7 +200,7 @@ Result: `{"channels": remaining count}`. Errors: the shared `channel N doesn't e
 `a project keeps at least one channel` when only one is left.
 
 ```sh
-beatcraft-cli run beat.json channel.remove '{"channel": 3}'
+groovecraft-cli run beat.json channel.remove '{"channel": 3}'
 ```
 
 ```json
@@ -241,7 +241,7 @@ Channel solo works in the rack, in song playback and in exports. In the app, rig
 channel's LED solos that channel alone; the command sets one channel's flag and leaves the others.
 
 ```sh
-beatcraft-cli run beat.json channel.set '{"channel": 0, "name": "Big Kick", "volume": 0.9, "pan": -0.2}'
+groovecraft-cli run beat.json channel.set '{"channel": 0, "name": "Big Kick", "volume": 0.9, "pan": -0.2}'
 ```
 
 ```json
@@ -278,7 +278,7 @@ Result: `{"channel": index of the copy, "name", "kind", "insert", "channels": ne
 the shared `channel N doesn't exist` form.
 
 ```sh
-beatcraft-cli run beat.json channel.clone '{"channel": 0}'
+groovecraft-cli run beat.json channel.clone '{"channel": 0}'
 ```
 
 ```json
@@ -309,7 +309,7 @@ down in its menu.
 The example starts from an empty project after the `channel.clone` above.
 
 ```sh
-beatcraft-cli run beat.json channel.move '{"channel": 3, "to": 0}'
+groovecraft-cli run beat.json channel.move '{"channel": 3, "to": 0}'
 ```
 
 ```json
@@ -357,7 +357,7 @@ confined MCP server (see [MCP Setup](MCP-Setup)) reads samples only inside its r
 here and when it opens a project.
 
 ```sh
-beatcraft-cli run beat.json channel.load_sample '{"channel": 0, "path": "loop.wav"}'
+groovecraft-cli run beat.json channel.load_sample '{"channel": 0, "path": "loop.wav"}'
 ```
 
 ```json
@@ -391,7 +391,7 @@ Adds an empty 16-step pattern at the end. It is named "Pattern N" unless you giv
 Result: `{"pattern": index, "name": …}`. Error: `a project holds at most 999 patterns`.
 
 ```sh
-beatcraft-cli run beat.json pattern.add '{"name": "Verse"}'
+groovecraft-cli run beat.json pattern.add '{"name": "Verse"}'
 ```
 
 ```json
@@ -411,7 +411,7 @@ beatcraft-cli run beat.json pattern.add '{"name": "Verse"}'
 Result: `{"pattern", "steps"}`. Error: `count must be 16, 32 or 64`.
 
 ```sh
-beatcraft-cli run beat.json pattern.set_steps '{"pattern": 0, "count": 32}'
+groovecraft-cli run beat.json pattern.set_steps '{"pattern": 0, "count": 32}'
 ```
 
 ```json
@@ -435,7 +435,7 @@ Result: `{"pattern": index of the copy, "name": …}`. Error: `a project holds a
 The example starts from a project with one pattern added (two patterns in all).
 
 ```sh
-beatcraft-cli run beat.json pattern.clone '{"index": 1}'
+groovecraft-cli run beat.json pattern.clone '{"index": 1}'
 ```
 
 ```json
@@ -456,7 +456,7 @@ Result: `{"pattern", "name"}`. Errors: ``missing `name` `` when the name is abse
 `the pattern name can't be empty`.
 
 ```sh
-beatcraft-cli run beat.json pattern.rename '{"index": 2, "name": "  Chorus "}'
+groovecraft-cli run beat.json pattern.rename '{"index": 2, "name": "  Chorus "}'
 ```
 
 ```json
@@ -481,7 +481,7 @@ Result: `{"patterns": remaining count, "clips_removed": clips that were dropped}
 The example starts from a project with three patterns, and no clips.
 
 ```sh
-beatcraft-cli run beat.json pattern.remove '{"index": 1}'
+groovecraft-cli run beat.json pattern.remove '{"index": 1}'
 ```
 
 ```json
@@ -507,7 +507,7 @@ together with the channel's notes, but the app's channel rack hides the step but
 that has notes.
 
 ```sh
-beatcraft-cli run beat.json step.set '{"pattern": 0, "channel": 0, "step": 4, "velocity": 0.9}'
+groovecraft-cli run beat.json step.set '{"pattern": 0, "channel": 0, "step": 4, "velocity": 0.9}'
 ```
 
 ```json
@@ -535,7 +535,7 @@ Lights every Nth step and clears all the others of that channel in the pattern.
 Result: same as `step.set`.
 
 ```sh
-beatcraft-cli run beat.json step.fill '{"pattern": 0, "channel": 2, "every": 4, "offset": 2}'
+groovecraft-cli run beat.json step.fill '{"pattern": 0, "channel": 2, "every": 4, "offset": 2}'
 ```
 
 ```json
@@ -572,7 +572,7 @@ pattern is an error. Result: `{"pattern", "channel", "param", "from", "to", "val
 clamping)`, "values": [that value for every step of the channel]}`.
 
 ```sh
-beatcraft-cli run beat.json step.set_param '{"pattern": 0, "channel": 2, "param": "shift", "value": 0.3, "from": 1, "to": 3}'
+groovecraft-cli run beat.json step.set_param '{"pattern": 0, "channel": 2, "param": "shift", "value": 0.3, "from": 1, "to": 3}'
 ```
 
 ```json
@@ -605,7 +605,7 @@ Result: `{"pattern", "channel", "notes": notes in that channel, "pattern_bars": 
 Error: `the note must end before bar 1000` when start plus length passes bar 1000.
 
 ```sh
-beatcraft-cli run beat.json note.add '{"pattern": 0, "channel": 4, "key": 36, "start_step": 2, "length_steps": 2}'
+groovecraft-cli run beat.json note.add '{"pattern": 0, "channel": 4, "key": 36, "start_step": 2, "length_steps": 2}'
 ```
 
 ```json
@@ -630,7 +630,7 @@ shift (see `step.set_param`) back to neutral.
 Result: `{"pattern", "channel"}`.
 
 ```sh
-beatcraft-cli run beat.json note.clear '{"pattern": 0, "channel": 4}'
+groovecraft-cli run beat.json note.clear '{"pattern": 0, "channel": 4}'
 ```
 
 ```json
@@ -656,7 +656,7 @@ Result: `{"clip": index, "song_bars": total length of the song in bars}`. Error:
 `the playlist ends at bar 1000` when the clip would end past bar 1000.
 
 ```sh
-beatcraft-cli run beat.json clip.add '{"pattern": 0, "track": 0, "bar": 0, "bars": 4}'
+groovecraft-cli run beat.json clip.add '{"pattern": 0, "track": 0, "bar": 0, "bars": 4}'
 ```
 
 ```json
@@ -675,7 +675,7 @@ beatcraft-cli run beat.json clip.add '{"pattern": 0, "track": 0, "bar": 0, "bars
 Result: `{"clips": remaining count}`. Error: `clip N doesn't exist (there are M)`.
 
 ```sh
-beatcraft-cli run beat.json clip.remove '{"index": 0}'
+groovecraft-cli run beat.json clip.remove '{"index": 0}'
 ```
 
 ```json
@@ -702,7 +702,7 @@ refused move changes nothing.
 The examples start from one clip, `clip.add` with `{"pattern": 0, "track": 0, "bar": 0, "bars": 4}`.
 
 ```sh
-beatcraft-cli run beat.json clip.move '{"index": 0, "start": 2, "track": 1}'
+groovecraft-cli run beat.json clip.move '{"index": 0, "start": 2, "track": 1}'
 ```
 
 ```json
@@ -733,7 +733,7 @@ Result: `{"clip", "bars", "offset_bars", "song_bars"}`. Errors: ``clip.resize ne
 The examples start from one clip, `clip.add` with `{"pattern": 0, "track": 0, "bar": 0, "bars": 4}`.
 
 ```sh
-beatcraft-cli run beat.json clip.resize '{"index": 0, "len": 2, "offset": 0.5}'
+groovecraft-cli run beat.json clip.resize '{"index": 0, "len": 2, "offset": 0.5}'
 ```
 
 ```json
@@ -763,7 +763,7 @@ Result: `{"clip": index of the copy, "track", "bar", "song_bars"}`. Error:
 The examples start from one clip, `clip.add` with `{"pattern": 0, "track": 0, "bar": 0, "bars": 4}`.
 
 ```sh
-beatcraft-cli run beat.json clip.duplicate '{"index": 0}'
+groovecraft-cli run beat.json clip.duplicate '{"index": 0}'
 ```
 
 ```json
@@ -789,7 +789,7 @@ Result: `{"clip", "muted"}`. Errors: the shared `clip N doesn't exist` form, ``m
 or false)`` when it is absent, and ``muted` must be true or false`` for another type.
 
 ```sh
-beatcraft-cli run beat.json clip.set '{"index": 0, "muted": true}'
+groovecraft-cli run beat.json clip.set '{"index": 0, "muted": true}'
 ```
 
 ```json
@@ -819,7 +819,7 @@ Errors: the shared `track N doesn't exist` form, ``track.set needs `mute`, `solo
 text``. A refused command changes nothing.
 
 ```sh
-beatcraft-cli run beat.json track.set '{"track": 0, "name": "Drums", "solo": true}'
+groovecraft-cli run beat.json track.set '{"track": 0, "name": "Drums", "solo": true}'
 ```
 
 ```json
@@ -869,7 +869,7 @@ mixer track past 126, `` `bars` must be a number above 0 ``, and `the playlist e
 A refused add adds nothing.
 
 ```sh
-beatcraft-cli run beat.json automation.add '{"track": 1, "bar": 0, "bars": 1, "target": "master.volume"}'
+groovecraft-cli run beat.json automation.add '{"track": 1, "bar": 0, "bars": 1, "target": "master.volume"}'
 ```
 
 ```json
@@ -905,7 +905,7 @@ The example starts from the clip of the `automation.add` example: the master vol
 silence to full over the bar.
 
 ```sh
-beatcraft-cli run beat.json automation.set_points '{"clip": 0, "points": [{"tick": 0, "value": 0.0}, {"tick": 384, "value": 1.0}]}'
+groovecraft-cli run beat.json automation.set_points '{"clip": 0, "points": [{"tick": 0, "value": 0.0}, {"tick": 384, "value": 1.0}]}'
 ```
 
 ```json
@@ -943,7 +943,7 @@ Removes an automation clip. Later clips move down one place in the list.
 Result: `{"automation_clips": how many are left}`.
 
 ```sh
-beatcraft-cli run beat.json automation.remove '{"clip": 0}'
+groovecraft-cli run beat.json automation.remove '{"clip": 0}'
 ```
 
 ```json
@@ -988,7 +988,7 @@ fader is at 0. Numbers are stored as 32-bit floats and printed as their nearest 
 `-0.3` can appear as `-0.30000001192092896`. The other effect amounts are stored but not repeated in the result.
 
 ```sh
-beatcraft-cli run beat.json mixer.set '{"insert": 1, "volume": 0.6, "pan": -0.3}'
+groovecraft-cli run beat.json mixer.set '{"insert": 1, "volume": 0.6, "pan": -0.3}'
 ```
 
 ```json
@@ -1022,7 +1022,7 @@ Result: `{"insert", "slot", "fx": label or null}`. The labels are "3-band EQ", "
 Error: ``unknown effect `x` ``. Effects run in slot order on Master and on every insert track.
 
 ```sh
-beatcraft-cli run beat.json mixer.load_fx '{"insert": 1, "slot": 0, "fx": "delay"}'
+groovecraft-cli run beat.json mixer.load_fx '{"insert": 1, "slot": 0, "fx": "delay"}'
 ```
 
 ```json
@@ -1047,7 +1047,7 @@ Result: `{"metronome": …}`, the new setting. Error: ``missing `on` (true or fa
 or not a boolean. A command that fails changes nothing.
 
 ```sh
-beatcraft-cli run beat.json transport.metronome '{"on": true}'
+groovecraft-cli run beat.json transport.metronome '{"on": true}'
 ```
 
 ```json
@@ -1074,7 +1074,7 @@ nothing. A project file that holds another value loads with the nearest offered 
 becomes 2).
 
 ```sh
-beatcraft-cli run beat.json transport.count_in '{"bars": 2}'
+groovecraft-cli run beat.json transport.count_in '{"bars": 2}'
 ```
 
 ```json
@@ -1101,7 +1101,7 @@ negative number or past the song's limit of 1000 bars is refused with ``must be 
 0 to 1000``. A refused value changes nothing.
 
 ```sh
-beatcraft-cli run beat.json transport.set_loop '{"from_bar": 0, "to_bar": 4}'
+groovecraft-cli run beat.json transport.set_loop '{"from_bar": 0, "to_bar": 4}'
 ```
 
 ```json
@@ -1127,7 +1127,7 @@ count. Errors: ``missing `bar` ``, ``must be a whole number of bars from 0 to 10
 can't be empty``, ``name` must be text``, and `a project holds at most 999 markers`.
 
 ```sh
-beatcraft-cli run beat.json marker.add '{"bar": 8, "name": "Chorus"}'
+groovecraft-cli run beat.json marker.add '{"bar": 8, "name": "Chorus"}'
 ```
 
 ```json
@@ -1152,7 +1152,7 @@ Result: `{"marker", "bar", "name"}`. Errors: `marker N doesn't exist`, ``missing
 name can't be empty`.
 
 ```sh
-beatcraft-cli run beat.json marker.rename '{"index": 0, "name": "Drop"}'
+groovecraft-cli run beat.json marker.rename '{"index": 0, "name": "Drop"}'
 ```
 
 ```json
@@ -1176,7 +1176,7 @@ Result: `{"marker", "bar", "name"}`. Errors: `marker N doesn't exist`, ``missing
 whole number of bars from 0 to 1000``.
 
 ```sh
-beatcraft-cli run beat.json marker.move '{"index": 0, "bar": 16}'
+groovecraft-cli run beat.json marker.move '{"index": 0, "bar": 16}'
 ```
 
 ```json
@@ -1199,7 +1199,7 @@ Result: `{"removed", "markers"}`: the removed marker's name and the count left. 
 exist (there are M)`.
 
 ```sh
-beatcraft-cli run beat.json marker.remove '{"index": 0}'
+groovecraft-cli run beat.json marker.remove '{"index": 0}'
 ```
 
 ```json
@@ -1237,8 +1237,8 @@ operating system's message if the file cannot be written (for example
 `No such file or directory (os error 2)`) and `the song is too long for a WAV file`.
 
 ```sh
-beatcraft-cli run beat.json song.export_wav '{"path": "beat.wav"}'
-beatcraft-cli run beat.json song.export_wav '{"path": "loop-48k-24.wav", "use_loop": true, "sample_rate": 48000, "bits": 24}'
+groovecraft-cli run beat.json song.export_wav '{"path": "beat.wav"}'
+groovecraft-cli run beat.json song.export_wav '{"path": "loop-48k-24.wav", "use_loop": true, "sample_rate": 48000, "bits": 24}'
 ```
 
 ```json
@@ -1284,8 +1284,8 @@ Result: `{"path", "pattern", "tracks", "ppq": 96, "bytes"}`. Errors: ``missing `
 `a note is too far into the song for a MIDI file`.
 
 ```sh
-beatcraft-cli run beat.json song.export_midi '{"path": "beat.mid"}'
-beatcraft-cli run beat.json song.export_midi '{"path": "pattern1.mid", "pattern": 0}'
+groovecraft-cli run beat.json song.export_midi '{"path": "beat.mid"}'
+groovecraft-cli run beat.json song.export_midi '{"path": "pattern1.mid", "pattern": 0}'
 ```
 
 ### song.import_midi
@@ -1315,20 +1315,20 @@ quarter note, "file_tempo": BPM or null, "tempo", "tempo_set", "pattern_bars"}`.
 `the file has N parts; at most 64 can be imported at once`. A refused import changes nothing.
 
 ```sh
-beatcraft-cli run beat.json song.import_midi '{"path": "melody.mid", "set_tempo": true}'
+groovecraft-cli run beat.json song.import_midi '{"path": "melody.mid", "set_tempo": true}'
 ```
 
-## The beatcraft-cli program
+## The groovecraft-cli program
 
 ```
-beatcraft-cli list                                   list every command and its parameters
-beatcraft-cli run <project.json> <command> [json]    run one command (the file is created if missing)
-beatcraft-cli info <project.json>                    print a project summary
-beatcraft-cli render <project.json> <out.wav>        render the song to a WAV file
-beatcraft-cli mcp [--automation-read-root DIR]... [--automation-write-root DIR]...
+groovecraft-cli list                                   list every command and its parameters
+groovecraft-cli run <project.json> <command> [json]    run one command (the file is created if missing)
+groovecraft-cli info <project.json>                    print a project summary
+groovecraft-cli render <project.json> <out.wav>        render the song to a WAV file
+groovecraft-cli mcp [--automation-read-root DIR]... [--automation-write-root DIR]...
                                                      serve the commands as an MCP server on stdio,
                                                      optionally confined to folders
-beatcraft-cli --version
+groovecraft-cli --version
 ```
 
 - **`list`** prints a JSON array of `{"id", "params", "help"}` objects, one per command, in the
@@ -1343,10 +1343,10 @@ beatcraft-cli --version
 - **`render`** is `song.export_wav` for a project file. It does not create the project and does
   not change it: a missing file is an error.
 - **`mcp`** serves the commands as an MCP server (see [MCP Setup](MCP-Setup)), optionally confined to folders with `--automation-read-root` and `--automation-write-root`.
-- **`--version`** prints `beatcraft-cli 0.2.0` (the crate version).
+- **`--version`** prints `groovecraft-cli 0.2.0` (the crate version).
 
 Files are repaired when they load (see [Project File Format](Project-File-Format)). A file that is
-not a BeatCraft project gives `not a BeatCraft project: …` with the reason from the parser.
+not a GrooveCraft project gives `not a GrooveCraft project: …` with the reason from the parser.
 
 Exit codes:
 
@@ -1357,10 +1357,10 @@ Exit codes:
 | 2 | The arguments were not understood; the usage text is on stderr |
 
 ```sh
-$ beatcraft-cli info nope.json
+$ groovecraft-cli info nope.json
 error: no such project file: nope.json
-$ beatcraft-cli run beat.json project.rename '{bad'
+$ groovecraft-cli run beat.json project.rename '{bad'
 error: bad JSON parameters: key must be a string at line 1 column 2
-$ beatcraft-cli run beat.json no.such
+$ groovecraft-cli run beat.json no.such
 error: unknown command `no.such` (list them with `list`)
 ```

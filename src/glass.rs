@@ -464,7 +464,7 @@ fn hole(painter: &Painter, rect: Rect, radius: f32) {
 }
 
 fn native_id() -> egui::Id {
-    egui::Id::new("beatcraft_glass_native")
+    egui::Id::new("groovecraft_glass_native")
 }
 
 /// The glass surfaces drawn this frame while the system glass is on, bottom to top by layer.
@@ -511,7 +511,7 @@ pub struct GlassCtx {
 }
 
 fn islands_id() -> egui::Id {
-    egui::Id::new("beatcraft_glass_islands")
+    egui::Id::new("groovecraft_glass_islands")
 }
 
 /// The panels drawn this frame with a gap around them: the glass rect and the gap. Taken once the
@@ -521,7 +521,7 @@ pub fn take_islands(ctx: &egui::Context) -> Vec<(Rect, egui::Margin)> {
 }
 
 fn data_id() -> egui::Id {
-    egui::Id::new("beatcraft_glass")
+    egui::Id::new("groovecraft_glass")
 }
 
 /// Publishes this frame's glass state to every surface.

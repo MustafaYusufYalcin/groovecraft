@@ -1,6 +1,6 @@
-# Where BeatCraft's rules and numbers come from
+# Where GrooveCraft's rules and numbers come from
 
-BeatCraft's code, sounds, icon and demo song are our own work. This page records where its design
+GrooveCraft's code, sounds, icon and demo song are our own work. This page records where its design
 numbers come from, including something we did at the start and have since undone.
 
 ## Our own design
@@ -19,7 +19,7 @@ These rules are ours and are explained in the wiki's [Sound Engine](wiki/Sound-E
   the window and windowed-sinc design are textbook DSP, for example Smith, "The Scientist and Engineer's
   Guide to Digital Signal Processing", chapter 16), the 5 ms glide between the dry file and the filter,
   the Sampler envelope defaults, the LFO range (0.05 to 20 Hz, default 5 Hz) and depths (2 semitones,
-  3 octaves) are our own choices. WAV files are read with the `hound` crate; no samples ship with BeatCraft.
+  3 octaves) are our own choices. WAV files are read with the `hound` crate; no samples ship with GrooveCraft.
 - the automation curve shapes (hold, and the textbook smoothstep 3t² − 2t³), the phaser (an all-pass chain), the flanger
   (a modulated delay) and the noise gate (an envelope with hysteresis and hold) are standard textbook structures; their
   numbers (frequencies, delays, rates, times) are our own choices, listed in the Sound Engine page.
@@ -28,7 +28,7 @@ These rules are ours and are explained in the wiki's [Sound Engine](wiki/Sound-E
   appearance preferences (the glass slider and Reduce transparency, with `defaults read`) only to pick the amount it
   starts from.
 - on macOS 26 and later the glass surfaces are the operating system's own glass material, drawn through the public AppKit
-  API (`NSGlassEffectView`); BeatCraft only places the views and picks the style and tint. The shader look stays our own.
+  API (`NSGlassEffectView`); GrooveCraft only places the views and picks the style and tint. The shader look stays our own.
 - the 3-band biquad EQ uses Robert Bristow-Johnson's public-domain Audio EQ Cookbook equations (Low Shelf, Peaking, High Shelf in Direct Form II Transposed).
 - automation clips (curves joined by straight lines, read once per 64-sample block, the later clip winning) and the
   compressor's sidechain keying are explained in the Sound Engine page; their numbers are ours.
@@ -57,7 +57,7 @@ we kept them so that projects saved with 0.1.0 still open and play in the same p
 tracks, 0 dB at 80 % of the fader's travel, the 140 BPM default tempo, the name C5 for MIDI key 60,
 and the four drums of an empty project.
 
-BeatCraft is not affiliated with that program or its publisher, and uses none of its code, sounds,
+GrooveCraft is not affiliated with that program or its publisher, and uses none of its code, sounds,
 presets, artwork or text.
 
 ## WAV export formats
@@ -71,11 +71,11 @@ and of 16-bit and 24-bit, is ours: the two most common PCM rates and depths.
 
 ## What changed in 0.2.0
 
-Before 0.2.0, BeatCraft used a volume-curve formula, several parameter and timing values, and a
+Before 0.2.0, GrooveCraft (then called BeatCraft) used a volume-curve formula, several parameter and timing values, and a
 tap-tempo error message obtained by inspecting a commercial DAW's binary and bundled project
 templates. In 0.2.0, we replaced the formula, values and message with our own.
 
 We first learned the conventions in the section above the same way. We kept only those listed there,
 and nothing in the code depends on that program's files. No code was copied at any point.
 
-If you find something in BeatCraft that looks taken from another product, please open an issue.
+If you find something in GrooveCraft that looks taken from another product, please open an issue.

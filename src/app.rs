@@ -487,7 +487,7 @@ impl App {
             EditAction::Copy | EditAction::Cut => {
                 if had {
                     self.note_clipboard = edit::copy_selected(notes, &self.note_sel);
-                    self.clipboard_text = Some(format!("BeatCraft: {} notes", self.note_clipboard.len()));
+                    self.clipboard_text = Some(format!("GrooveCraft: {} notes", self.note_clipboard.len()));
                     if a == EditAction::Cut {
                         edit::remove_selected(notes, &self.note_sel);
                         self.note_sel.clear();
@@ -533,7 +533,7 @@ impl App {
                 if let Some(rect) = had {
                     self.rack_clipboard = edit::copy_steps(&pat.data, rect, steps);
                     let (rows, cols) = self.rack_clipboard.size();
-                    self.clipboard_text = Some(format!("BeatCraft: {rows} x {cols} steps"));
+                    self.clipboard_text = Some(format!("GrooveCraft: {rows} x {cols} steps"));
                     if a == EditAction::Cut {
                         edit::clear_steps(&mut pat.data, rect, steps);
                         self.rack_sel = None;
@@ -579,7 +579,7 @@ impl App {
                 if had {
                     // keep each clip's track: paste moves in time only
                     self.clip_clipboard = edit::copy_selected(clips, &self.clip_sel);
-                    self.clipboard_text = Some(format!("BeatCraft: {} clips", self.clip_clipboard.len()));
+                    self.clipboard_text = Some(format!("GrooveCraft: {} clips", self.clip_clipboard.len()));
                     if a == EditAction::Cut {
                         edit::remove_selected(clips, &self.clip_sel);
                         self.clip_sel.clear();
@@ -817,7 +817,7 @@ impl App {
             ctx,
             |ui| {
                 glass::window_surface(ui, egui::Id::new("Recover autosaved project?"));
-                ui.label("BeatCraft found work that was autosaved after your last save.");
+                ui.label("GrooveCraft found work that was autosaved after your last save.");
                 ui.horizontal(|ui| {
                     if ui.button("Recover").clicked() {
                         choice = Some(true);
@@ -1131,22 +1131,20 @@ impl App {
     fn midi_import_window(&mut self, ctx: &egui::Context) {
         let mut open = self.midi.show_import;
         let mut go = false;
-        let found: Vec<std::path::PathBuf> = std::fs::read_dir(store::projects_dir())
-            .map(|r| {
-                let mut v: Vec<_> = r
-                    .filter_map(|e| e.ok().map(|e| e.path()))
-                    .filter(|p| p.extension().and_then(|x| x.to_str()).is_some_and(|x| x.eq_ignore_ascii_case("mid") || x.eq_ignore_ascii_case("midi")))
-                    .collect();
-                v.sort();
-                v
-            })
-            .unwrap_or_default();
+        let mut found: Vec<std::path::PathBuf> = store::projects_dirs()
+            .iter()
+            .filter_map(|dir| std::fs::read_dir(dir).ok())
+            .flatten()
+            .filter_map(|e| e.ok().map(|e| e.path()))
+            .filter(|p| p.extension().and_then(|x| x.to_str()).is_some_and(|x| x.eq_ignore_ascii_case("mid") || x.eq_ignore_ascii_case("midi")))
+            .collect();
+        found.sort_by(|a, b| a.file_name().cmp(&b.file_name()));
         egui::Window::new("Import MIDI").open(&mut open).collapsible(false).resizable(false).glass(ctx).show(ctx, |ui| {
             glass::window_surface(ui, egui::Id::new("Import MIDI"));
             ui.label("MIDI file (type 0 or 1)");
             ui.add(egui::TextEdit::singleline(&mut self.midi.import_path).hint_text("/path/to/song.mid").desired_width(320.0));
             if !found.is_empty() {
-                ui.label(RichText::new(format!("In {}:", store::projects_dir().display())).small().color(col::dim()));
+                ui.label(RichText::new("In your projects folder:").small().color(col::dim()));
                 egui::ScrollArea::vertical().max_height(140.0).show(ui, |ui| {
                     for f in &found {
                         let name = f.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
@@ -1355,7 +1353,7 @@ impl App {
                     col::ACCENT,
                     Stroke::NONE,
                 ));
-                ui.label(RichText::new("BeatCraft").color(col::ACCENT).strong());
+                ui.label(RichText::new("GrooveCraft").color(col::ACCENT).strong());
                 ui.add_space(8.0);
                 ui.menu_button("FILE", |ui| {
                     if ui.button("New (basic drums)   ⌘N").clicked() {
@@ -2058,13 +2056,13 @@ impl App {
 /// The saved appearance settings, or the ones given on the command line. A run with `--glass` or
 /// `--screenshot` ignores what is saved and never writes it.
 /// Sets up the system's glass under the window, or `None` when it cannot be (no class, no AppKit
-/// handle). `BEATCRAFT_DEBUG_WINDOW_ID=1` prints the window number, for `screencapture -l`.
+/// handle). `GROOVECRAFT_DEBUG_WINDOW_ID=1` prints the window number, for `screencapture -l`.
 #[cfg(target_os = "macos")]
 fn native_setup(cc: &eframe::CreationContext) -> Option<crate::glass_native::NativeGlass> {
     use raw_window_handle::HasWindowHandle as _;
     let handle = cc.window_handle().ok()?.as_raw();
     let n = crate::glass_native::NativeGlass::new(handle)?;
-    if std::env::var_os("BEATCRAFT_DEBUG_WINDOW_ID").is_some() {
+    if std::env::var_os("GROOVECRAFT_DEBUG_WINDOW_ID").is_some() {
         eprintln!("window id {}", n.window_number);
     }
     Some(n)

@@ -17,7 +17,7 @@ command, and the off-beat hat on app step 3 is step 2 in the commands.
 
 ## A. In the app
 
-1. Start BeatCraft and choose FILE, New (basic drums). The channel rack lists Kick, Clap, Hat and
+1. Start GrooveCraft and choose FILE, New (basic drums). The channel rack lists Kick, Clap, Hat and
    Snare. The app starts in song mode, which is silent until there are clips, so press **L** (or
    click **PAT**) to loop the pattern while you write it.
 2. Set the tempo to 120: drag the tempo display down about 40 pixels (each pixel is 0.5 BPM), or
@@ -42,19 +42,19 @@ command, and the off-beat hat on app step 3 is step 2 in the commands.
    quarter bars; the ruler counts bars from 1).
 10. Press **L** to switch to song mode and **Space** to play all 8 bars.
 11. Save with **Ctrl/Cmd+S** and choose FILE, Export song to WAV. Both files land in
-    `~/Music/BeatCraft` (see [Getting Started](Getting-Started)). The project is called `Untitled`
+    `~/Music/GrooveCraft` (see [Getting Started](Getting-Started)). The project is called `Untitled`
     because the app cannot rename projects yet.
 
 ## B. From the terminal
 
-You need `beatcraft-cli` on your `PATH` (see [Getting Started](Getting-Started)). Every `run`
+You need `groovecraft-cli` on your `PATH` (see [Getting Started](Getting-Started)). Every `run`
 command takes a project file, creates it if it does not exist, applies one command and saves the
 file. Each prints a small JSON result.
 
 Name the project and set the tempo:
 
 ```sh
-beatcraft-cli run house.beatcraft.json project.rename '{"name": "Four on the Floor"}'
+groovecraft-cli run house.groovecraft.json project.rename '{"name": "Four on the Floor"}'
 ```
 
 ```json
@@ -64,7 +64,7 @@ beatcraft-cli run house.beatcraft.json project.rename '{"name": "Four on the Flo
 ```
 
 ```sh
-beatcraft-cli run house.beatcraft.json project.set_tempo '{"bpm": 120}'
+groovecraft-cli run house.groovecraft.json project.set_tempo '{"bpm": 120}'
 ```
 
 ```json
@@ -76,7 +76,7 @@ beatcraft-cli run house.beatcraft.json project.set_tempo '{"bpm": 120}'
 Light the drum steps. `step.fill` lights every Nth step and clears the others in that channel:
 
 ```sh
-beatcraft-cli run house.beatcraft.json step.fill '{"pattern": 0, "channel": 0, "every": 4}'
+groovecraft-cli run house.groovecraft.json step.fill '{"pattern": 0, "channel": 0, "every": 4}'
 ```
 
 ```json
@@ -93,7 +93,7 @@ beatcraft-cli run house.beatcraft.json step.fill '{"pattern": 0, "channel": 0, "
 ```
 
 ```sh
-beatcraft-cli run house.beatcraft.json step.fill '{"pattern": 0, "channel": 1, "every": 8, "offset": 4}'
+groovecraft-cli run house.groovecraft.json step.fill '{"pattern": 0, "channel": 1, "every": 8, "offset": 4}'
 ```
 
 ```json
@@ -108,7 +108,7 @@ beatcraft-cli run house.beatcraft.json step.fill '{"pattern": 0, "channel": 1, "
 ```
 
 ```sh
-beatcraft-cli run house.beatcraft.json step.fill '{"pattern": 0, "channel": 2, "every": 4, "offset": 2, "velocity": 0.6}'
+groovecraft-cli run house.groovecraft.json step.fill '{"pattern": 0, "channel": 2, "every": 4, "offset": 2, "velocity": 0.6}'
 ```
 
 ```json
@@ -128,7 +128,7 @@ Add the bass channel (it becomes channel 4, on mixer insert 5) and its four note
 and `length_steps` are in 1/16 steps:
 
 ```sh
-beatcraft-cli run house.beatcraft.json channel.add '{"kind": "Bass"}'
+groovecraft-cli run house.groovecraft.json channel.add '{"kind": "Bass"}'
 ```
 
 ```json
@@ -140,7 +140,7 @@ beatcraft-cli run house.beatcraft.json channel.add '{"kind": "Bass"}'
 ```
 
 ```sh
-beatcraft-cli run house.beatcraft.json note.add '{"pattern": 0, "channel": 4, "key": 36, "start_step": 2, "length_steps": 2}'
+groovecraft-cli run house.groovecraft.json note.add '{"pattern": 0, "channel": 4, "key": 36, "start_step": 2, "length_steps": 2}'
 ```
 
 ```json
@@ -153,16 +153,16 @@ beatcraft-cli run house.beatcraft.json note.add '{"pattern": 0, "channel": 4, "k
 ```
 
 ```sh
-beatcraft-cli run house.beatcraft.json note.add '{"pattern": 0, "channel": 4, "key": 36, "start_step": 6, "length_steps": 2}'
-beatcraft-cli run house.beatcraft.json note.add '{"pattern": 0, "channel": 4, "key": 39, "start_step": 10, "length_steps": 2}'
-beatcraft-cli run house.beatcraft.json note.add '{"pattern": 0, "channel": 4, "key": 34, "start_step": 14, "length_steps": 2}'
+groovecraft-cli run house.groovecraft.json note.add '{"pattern": 0, "channel": 4, "key": 36, "start_step": 6, "length_steps": 2}'
+groovecraft-cli run house.groovecraft.json note.add '{"pattern": 0, "channel": 4, "key": 39, "start_step": 10, "length_steps": 2}'
+groovecraft-cli run house.groovecraft.json note.add '{"pattern": 0, "channel": 4, "key": 34, "start_step": 14, "length_steps": 2}'
 ```
 
 Load a reverb on the Clap's mixer insert (channel 1 sits on insert 2) and turn it up. The amount
 only sounds while the effect is loaded:
 
 ```sh
-beatcraft-cli run house.beatcraft.json mixer.load_fx '{"insert": 2, "slot": 0, "fx": "reverb"}'
+groovecraft-cli run house.groovecraft.json mixer.load_fx '{"insert": 2, "slot": 0, "fx": "reverb"}'
 ```
 
 ```json
@@ -174,7 +174,7 @@ beatcraft-cli run house.beatcraft.json mixer.load_fx '{"insert": 2, "slot": 0, "
 ```
 
 ```sh
-beatcraft-cli run house.beatcraft.json mixer.set '{"insert": 2, "reverb": 0.25}'
+groovecraft-cli run house.groovecraft.json mixer.set '{"insert": 2, "reverb": 0.25}'
 ```
 
 ```json
@@ -191,7 +191,7 @@ beatcraft-cli run house.beatcraft.json mixer.set '{"insert": 2, "reverb": 0.25}'
 Place pattern 0 on the playlist for 8 bars:
 
 ```sh
-beatcraft-cli run house.beatcraft.json clip.add '{"pattern": 0, "track": 0, "bar": 0, "bars": 8}'
+groovecraft-cli run house.groovecraft.json clip.add '{"pattern": 0, "track": 0, "bar": 0, "bars": 8}'
 ```
 
 ```json
@@ -204,7 +204,7 @@ beatcraft-cli run house.beatcraft.json clip.add '{"pattern": 0, "track": 0, "bar
 Check the project, then render it:
 
 ```sh
-beatcraft-cli info house.beatcraft.json
+groovecraft-cli info house.groovecraft.json
 ```
 
 ```json
@@ -243,7 +243,7 @@ beatcraft-cli info house.beatcraft.json
 ```
 
 ```sh
-beatcraft-cli render house.beatcraft.json house.wav
+groovecraft-cli render house.groovecraft.json house.wav
 ```
 
 ```json
@@ -281,7 +281,7 @@ call. These are the `arguments` of that call:
 ]}
 ```
 
-Send `open_project` first with a path such as `house.beatcraft.json`, so the batch is saved to that
+Send `open_project` first with a path such as `house.groovecraft.json`, so the batch is saved to that
 file, then `batch` with the steps above, then `export_wav` with a path. The batch result is an
 array with the result of each of the 13 steps, for example the third is
 `{"channel": 0, "lit_steps": [0, 4, 8, 12], "pattern": 0}` and the last is
@@ -301,12 +301,12 @@ kick, claps on 2 and 4, off-beat hats and a simple bass line, 8 bars, and export
 
 ## Next
 
-[examples/trap-beat.sh](https://github.com/MustafaYusufYalcin/beatcraft/blob/main/examples/trap-beat.sh)
+[examples/trap-beat.sh](https://github.com/MustafaYusufYalcin/groovecraft/blob/main/examples/trap-beat.sh)
 builds a 140 BPM trap beat with a deep sub bass and a pad using the same commands, then renders
 it. Read it, change the numbers and run it:
 
 ```sh
-BEATCRAFT_CLI=./target/release/beatcraft-cli bash examples/trap-beat.sh my-trap.beatcraft.json my-trap.wav
+GROOVECRAFT_CLI=./target/release/groovecraft-cli bash examples/trap-beat.sh my-trap.groovecraft.json my-trap.wav
 ```
 
 All commands are described in the [Command Reference](Command-Reference).

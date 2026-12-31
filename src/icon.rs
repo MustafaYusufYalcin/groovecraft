@@ -1,4 +1,4 @@
-//! BeatCraft app icon, drawn in code so every platform package can use it.
+//! GrooveCraft app icon, drawn in code so every platform package can use it.
 
 /// RGBA pixels of a square icon.
 #[cfg(not(target_arch = "wasm32"))]

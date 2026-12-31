@@ -1,11 +1,11 @@
-# Builds BeatCraft.exe and packs it as dist\beatcraft-<version>-windows-x64-portable.zip (flat zip)
+# Builds GrooveCraft.exe and packs it as dist\groovecraft-<version>-windows-x64-portable.zip (flat zip)
 # Needs Rust (https://rustup.rs) with the default MSVC toolchain.
 $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
 
-$name = "BeatCraft"
+$name = "GrooveCraft"
 $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
-$out = "dist\beatcraft-$version-windows-x64-portable"
+$out = "dist\groovecraft-$version-windows-x64-portable"
 
 cargo build --release
 if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
@@ -13,7 +13,7 @@ if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
 if (Test-Path $out) { Remove-Item -Recurse -Force $out }
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 Copy-Item "target\release\$name.exe" "$out\$name.exe"
-Copy-Item "target\release\beatcraft-cli.exe" "$out\beatcraft-cli.exe"
+Copy-Item "target\release\groovecraft-cli.exe" "$out\groovecraft-cli.exe"
 Copy-Item "packaging\README.txt" "$out\README.txt"
 Copy-Item LICENSE-MIT, LICENSE-APACHE, NOTICE $out
 

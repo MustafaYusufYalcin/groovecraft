@@ -1,6 +1,6 @@
 # Sound Engine
 
-This page describes what BeatCraft does with a project to turn it into sound. The code is in
+This page describes what GrooveCraft does with a project to turn it into sound. The code is in
 `src/engine.rs` (sequencer, mixer, export), `src/synth.rs` (voices and effects) and `src/model.rs`
 (the timing and gain rules).
 
@@ -224,7 +224,7 @@ output after its whole slot chain, whether or not any effect is loaded.
 
 ## WAV export
 
-`song.export_wav`, `beatcraft-cli render` and FILE, Export song to WAV all call the same code:
+`song.export_wav`, `groovecraft-cli render` and FILE, Export song to WAV all call the same code:
 
 - The song is played **once** from the start in song mode, without looping, followed by a
   **2-second tail** so reverbs and echoes can die away. Nothing restarts at the end of the song.

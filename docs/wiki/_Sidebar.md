@@ -1,4 +1,4 @@
-**BeatCraft**
+**GrooveCraft**
 
 - [Home](Home)
 - [Getting Started](Getting-Started)

@@ -3,10 +3,10 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Output, Stdio};
 
-const BIN: &str = env!("CARGO_BIN_EXE_beatcraft-cli");
+const BIN: &str = env!("CARGO_BIN_EXE_groovecraft-cli");
 
 fn temp(name: &str) -> PathBuf {
-    std::env::temp_dir().join(format!("beatcraft-test-{}-{name}", std::process::id()))
+    std::env::temp_dir().join(format!("groovecraft-test-{}-{name}", std::process::id()))
 }
 
 fn cli(args: &[&str]) -> Output {
@@ -68,7 +68,7 @@ fn bad_input_is_reported() {
 
     let o = cli(&[]);
     assert_eq!(o.status.code(), Some(2));
-    assert!(stderr(&o).contains("beatcraft-cli"));
+    assert!(stderr(&o).contains("groovecraft-cli"));
 
     let o = cli(&["--version"]);
     assert!(stdout(&o).contains(env!("CARGO_PKG_VERSION")));
@@ -79,7 +79,7 @@ fn bad_input_is_reported() {
 fn trap_beat_example_renders() {
     let script = concat!(env!("CARGO_MANIFEST_DIR"), "/examples/trap-beat.sh");
     let (p, w) = (temp("trap.json"), temp("trap.wav"));
-    let o = Command::new("bash").args([script, p.to_str().unwrap(), w.to_str().unwrap()]).env("BEATCRAFT_CLI", BIN).output().unwrap();
+    let o = Command::new("bash").args([script, p.to_str().unwrap(), w.to_str().unwrap()]).env("GROOVECRAFT_CLI", BIN).output().unwrap();
     assert!(o.status.success(), "{}", stderr(&o));
     let size = std::fs::metadata(&w).unwrap().len();
     let _ = std::fs::remove_file(&p);
@@ -158,7 +158,7 @@ fn mcp_session() {
     assert_eq!(parse_errors[0]["error"]["code"], json!(-32700));
 
     let r = by_id(1);
-    assert_eq!(r["result"]["serverInfo"]["name"], json!("beatcraft"));
+    assert_eq!(r["result"]["serverInfo"]["name"], json!("groovecraft"));
     assert_eq!(r["result"]["protocolVersion"], json!("2024-11-05"));
     let mut names: Vec<&str> = by_id(2)["result"]["tools"].as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap()).collect();
     names.sort_unstable();
@@ -210,10 +210,10 @@ fn temp_dir(name: &str) -> PathBuf {
 fn confined_mcp_server_stays_inside_its_roots() {
     let root = temp_dir("root");
     let outside = temp_dir("outside");
-    let inside_file = root.join("a.beatcraft.json");
-    let saved = root.join("b.beatcraft.json");
+    let inside_file = root.join("a.groovecraft.json");
+    let saved = root.join("b.groovecraft.json");
     let wav = root.join("a.wav");
-    let existing_outside = outside.join("existing.beatcraft.json");
+    let existing_outside = outside.join("existing.groovecraft.json");
     assert!(cli(&["run", existing_outside.to_str().unwrap(), "project.rename", r#"{"name":"x"}"#]).status.success());
     let (out_save, out_wav, out_wav2, out_wav3) = (outside.join("s.json"), outside.join("e.wav"), outside.join("x.wav"), outside.join("y.wav"));
     let p = |f: &PathBuf| f.to_str().unwrap().to_string();
@@ -278,7 +278,7 @@ fn confined_mcp_server_checks_midi_paths() {
 fn confined_server_refuses_dotdot_and_symlink_escapes() {
     let root = temp_dir("root2");
     let outside = temp_dir("outside2");
-    let dotdot = root.join("missing").join("..").join("..").join(format!("beatcraft-test-{}-escape.wav", std::process::id()));
+    let dotdot = root.join("missing").join("..").join("..").join(format!("groovecraft-test-{}-escape.wav", std::process::id()));
     let mut lines =
         vec![call(1, "execute", json!({"command": "clip.add", "params": {"pattern": 0, "track": 0, "bar": 0}})), call(2, "export_wav", json!({"path": dotdot.to_str().unwrap()}))];
     #[cfg(unix)]
@@ -304,7 +304,7 @@ fn confined_server_refuses_dotdot_and_symlink_escapes() {
 #[test]
 fn read_only_root_opens_without_autosave() {
     let root = temp_dir("readonly");
-    let file = root.join("p.beatcraft.json");
+    let file = root.join("p.groovecraft.json");
     let fs = file.to_str().unwrap();
     assert!(cli(&["run", fs, "project.rename", r#"{"name":"keep me"}"#]).status.success());
     let before = std::fs::read(&file).unwrap();
@@ -355,7 +355,7 @@ fn confined_server_reads_samples_only_inside_its_read_roots() {
     write_test_wav(&inside_wav);
     write_test_wav(&outside_wav);
     // a project made unconfined that names a sample outside the roots
-    let project = root.join("p.beatcraft.json");
+    let project = root.join("p.groovecraft.json");
     let o = cli(&["run", project.to_str().unwrap(), "channel.load_sample", &json!({"channel": 0, "path": outside_wav.to_str().unwrap()}).to_string()]);
     assert!(o.status.success(), "{}", stderr(&o));
     let lines = [

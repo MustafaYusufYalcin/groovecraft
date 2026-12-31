@@ -260,7 +260,7 @@ pub(crate) mod tests {
     }
 
     pub(crate) fn temp_path(name: &str) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("beatcraft-sample-tests-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("groovecraft-sample-tests-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         dir.join(name)
     }

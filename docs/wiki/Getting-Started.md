@@ -5,9 +5,9 @@
 You need a recent stable [Rust](https://rustup.rs).
 
 ```sh
-git clone https://github.com/MustafaYusufYalcin/beatcraft
-cd beatcraft
-cargo run --release --bin BeatCraft
+git clone https://github.com/MustafaYusufYalcin/groovecraft
+cd groovecraft
+cargo run --release --bin GrooveCraft
 ```
 
 The same works on macOS, Windows and Linux. On Linux install the ALSA and windowing headers first
@@ -20,12 +20,12 @@ sudo apt install libasound2-dev libx11-dev libxcursor-dev libxrandr-dev libxi-de
 The command-line program is a second binary in the same crate:
 
 ```sh
-cargo build --release --bin beatcraft-cli
-./target/release/beatcraft-cli list
+cargo build --release --bin groovecraft-cli
+./target/release/groovecraft-cli list
 ```
 
-Put `beatcraft-cli` on your `PATH` to use the examples in this wiki as written. The Windows and
-Linux packages already include it (the zip root on Windows, `bin/` in the Linux tarball and AppImage); on macOS it is a separate `beatcraft-cli` zip.
+Put `groovecraft-cli` on your `PATH` to use the examples in this wiki as written. The Windows and
+Linux packages already include it (the zip root on Windows, `bin/` in the Linux tarball and AppImage); on macOS it is a separate `groovecraft-cli` zip.
 See [Releasing](Releasing).
 
 ### In the browser
@@ -42,11 +42,11 @@ but it cannot export WAV files.
 
 ### Start-up options
 
-`BeatCraft` accepts a few arguments:
+`GrooveCraft` accepts a few arguments:
 
 | Argument | Does |
 |---|---|
-| `my-beat.beatcraft.json` (any argument ending in `.json`), or `--open <file>` | Opens that project at start |
+| `my-beat.groovecraft.json` (any argument ending in `.json`), or `--open <file>` | Opens that project at start |
 | `--version` | Prints the version |
 | `--export-demo <out.wav>` | Renders the built-in demo song to a WAV file and exits |
 | `--screenshot <out.png>` | Starts the app playing the demo song, saves one picture and exits |
@@ -57,17 +57,17 @@ play the demo song."
 
 ## Opening, saving and exporting
 
-- **Save** is Ctrl+S (Cmd+S on macOS) or FILE, Save. It writes `<project name>.beatcraft.json` into
-  the `BeatCraft` folder inside your `Music` folder: `~/Music/BeatCraft` on macOS and Linux, and
-  `Music\BeatCraft` under `%USERPROFILE%` on Windows (BeatCraft reads `HOME` first and falls back
+- **Save** is Ctrl+S (Cmd+S on macOS) or FILE, Save. It writes `<project name>.groovecraft.json` into
+  the `GrooveCraft` folder inside your `Music` folder: `~/Music/GrooveCraft` on macOS and Linux, and
+  `Music\GrooveCraft` under `%USERPROFILE%` on Windows (GrooveCraft reads `HOME` first and falls back
   to `USERPROFILE`). An existing file with the same name is
   overwritten without asking.
 - **Export song to WAV...** (FILE menu) opens a window: whole song or loop range, 44.1 or 48 kHz, 16 or 24-bit. Export writes `<project name>.wav` into the same folder; the other choices add `-loop`, `-48k` and `-24bit` to the name.
 - **Open saved** (FILE menu) and the Projects list in the browser panel list the
-  `*.beatcraft.json` files in that folder. To open a file from anywhere else, pass it on the
+  `*.groovecraft.json` files in that folder. To open a file from anywhere else, pass it on the
   command line.
 - The app has no field for renaming a project, so a project made with FILE, New is saved as
-  `Untitled.beatcraft.json`. Rename it with `project.rename` from the CLI or MCP (see
+  `Untitled.groovecraft.json`. Rename it with `project.rename` from the CLI or MCP (see
   [Command Reference](Command-Reference)) or by editing the `name` field in the file.
 - File names keep letters, digits, spaces and hyphens; any other character in the project name
   becomes `_`.
@@ -143,7 +143,7 @@ and silences notes that are still ringing.
 
 ## Tap tempo
 
-Press TAP in time with the music. After the third tap BeatCraft averages the gaps between all taps
+Press TAP in time with the music. After the third tap GrooveCraft averages the gaps between all taps
 made within the last 2.5 seconds and sets the tempo, rounded to a whole BPM. Results outside
 20 to 400 BPM are refused with "Tap tempo is out of range" and the tempo stays as it was. Stop tapping for
 2.5 seconds to start over.

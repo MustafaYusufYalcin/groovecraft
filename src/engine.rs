@@ -1429,7 +1429,7 @@ mod tests {
     fn b4_exported_wav_has_no_ghost_hit_in_the_tail() {
         let mut p = project_with_clip(1.0);
         p.patterns[0].data[0].steps[0] = 1.0;
-        let path = std::env::temp_dir().join(format!("beatcraft-test-{}-ghost.wav", std::process::id()));
+        let path = std::env::temp_dir().join(format!("groovecraft-test-{}-ghost.wav", std::process::id()));
         export_wav_with(&p, &path, &ExportOptions::default()).unwrap();
         let bytes = std::fs::read(&path).unwrap();
         std::fs::remove_file(&path).unwrap();
@@ -1439,7 +1439,7 @@ mod tests {
     }
 
     fn temp_wav(name: &str) -> std::path::PathBuf {
-        std::env::temp_dir().join(format!("beatcraft-test-{}-{name}", std::process::id()))
+        std::env::temp_dir().join(format!("groovecraft-test-{}-{name}", std::process::id()))
     }
 
     /// Writes `p` with `opts` and returns the file's bytes (the file is removed).
